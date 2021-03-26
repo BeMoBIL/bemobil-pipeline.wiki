@@ -1,4 +1,4 @@
-# BeMoBIL BIDS tools
+# BeMoBIL pipeline
 * [Introduction][home]
 * [BeMoBIL BIDS tools][bidstools]
     * [xdf2bids][bidstoolsXB]
