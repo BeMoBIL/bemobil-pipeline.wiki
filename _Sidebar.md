@@ -3,6 +3,6 @@
 * [BeMoBIL BIDS tools : xdf2bids][bidstoolsXB]
 * [BeMoBIL BIDS tools : bids2set][bidstoolsBS]
 
-[home]: https://github.com/sjeung/bemobil-pipeline/wiki
+[home]: https://github.com/BeMoBIL/bemobil-pipeline/wiki/home
 [bidstoolsXB]: https://github.com/sjeung/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-XDF2BIDS
 [bidstoolsBS]: https://github.com/sjeung/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-BIDS2SET
