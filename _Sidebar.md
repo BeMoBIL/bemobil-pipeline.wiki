@@ -1,6 +1,6 @@
 # BeMoBIL BIDS tools
 * [Introduction][home]
-* [BeMoBIL BIDS tools][bistools]
+* [BeMoBIL BIDS tools][bidstools]
     * [xdf2bids][bidstoolsXB]
     * [bids2set][bidstoolsBS]
 
