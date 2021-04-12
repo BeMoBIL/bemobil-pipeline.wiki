@@ -3,9 +3,7 @@
 As of now the components in BeMoBIL BIDS tool are as follows
 
 - **bemobil_xdf2bids.m**  
-  this is the main function that calls other configuration scripts below  
-- **bemobil_bids_motioncfg.m**   
-  default motion specific configuration    
+  this is the main function that calls other configuration scripts below   
 - **bemobil_bids_motionconvert.m**  
   default function for processing the motion data (e.g., quat2eul conversion)
 - **bemobil_bids_parsemarkers.m**  
