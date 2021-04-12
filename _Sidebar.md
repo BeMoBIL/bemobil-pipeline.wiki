@@ -2,8 +2,8 @@
 * [Introduction][home]
 * [BeMoBIL BIDS tools][bidstools]
     * [xdf2bids][bidstoolsXB]
-        *[custom motion conversion][bidstoolsMotionConvert]
-        *[custom event parsing][bidstoolsEventParsing]
+    * [custom motion conversion][bidstoolsMotionConvert]
+    * [custom event parsing][bidstoolsEventParsing]
     * [bids2set][bidstoolsBS]
 
 [home]: https://github.com/BeMoBIL/bemobil-pipeline/wiki/home
