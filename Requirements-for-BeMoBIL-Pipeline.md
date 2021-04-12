@@ -1,14 +1,19 @@
-BeMoBIL Pipeline requires the following to be installed to optimally operate : 
+BeMoBIL pipeline requires the following to be installed to optimally operate. 
+Except for the Matlab version, all of the tools the pipeline depends on can be downloaded from here (link to the BeMoBIL EEGLAB repository?). 
 
 # MATLAB 
+The pipeline was created using Matlab 20XX. Recommended 20XX or above. 
+
 ## List of Matlab toolboxes required 
 - signal processing 
 - statistics
 
-# EEGLAB 
-List of EEGLAB Plug-ins required
+# EEGLAB
+The pipeline was created using EEGLAB version XX. Recommended XX or above. 
+ 
+## List of EEGLAB Plug-ins required
 - Zapline  
-- bids-matlab-tools 
+- bids-matlab-tools (bemobil_bids2set requires an unofficial version here [link to repository])
 
 # Other tools 
-FieldTrip 
+FieldTrip (bemobil_bids2set requires an unofficial version here [link to repository])
