@@ -1,5 +1,5 @@
 BeMoBIL pipeline requires the following to be installed to optimally operate. 
-Except for the Matlab version, all of the tools the pipeline depends on can be downloaded from here (link to the BeMoBIL EEGLAB repository?). 
+Except for the Matlab version & toolboxes, all of the tools the pipeline depends on can be downloaded from here (link to the BeMoBIL EEGLAB repository?). 
 
 # MATLAB 
 The pipeline was created using Matlab 20XX. Recommended 20XX or above. 
