@@ -78,7 +78,6 @@ Please do scroll down and check out the bit on multi-session and multi-run handi
     bemobil_config.filename_prefix          = 'vp_';
     bemobil_config.raw_data_folder          = '0_raw-data\';
     bemobil_config.filenames                = {'walk'}; 
-    bemobil_config.resample_freq            = 250;
     bemobil_config.channel_locations_filename = [];
 
     % keywords for identifying motion streams to process
@@ -112,11 +111,10 @@ The first section writes the struct "bemobil_config" with some bids-specific fie
     bemobil_config.filename_prefix          = 'vp_';
     bemobil_config.raw_data_folder          = '0_raw-data\';
     bemobil_config.filenames                = {'walk'}; 
-    bemobil_config.resample_freq            = 250;
     bemobil_config.rigidbody_streams        = {'PhaseSpace_Rigid1','PhaseSpace_Rigid2', 'PhaseSpace_Rigid3', ...
-                                            'PhaseSpace_Rigid4','PhaseSpace_Rigid5', 'PhaseSpace_Rigid6', ...
-                                            'PhaseSpace_Rigid7','PhaseSpace_Rigid8', 'PhaseSpace_Rigid9'};
-    bemobil_config.channel_locations_filename = [];                            
+                                               'PhaseSpace_Rigid4','PhaseSpace_Rigid5', 'PhaseSpace_Rigid6', ...
+                                               'PhaseSpace_Rigid7','PhaseSpace_Rigid8', 'PhaseSpace_Rigid9'};
+    bemobil_config.channel_locations_filename = '_eloc.elc';                            
 
     % bids fields 
     bemobil_config.bids_data_folder         = '1_BIDS-data\';
@@ -124,16 +122,14 @@ The first section writes the struct "bemobil_config" with some bids-specific fie
     bemobil_config.bids_eegkeyword          = {'BrainVision'}; 
     bemobil_config.bids_tasklabel           = 'walking';
     
-    % custom function names - customization highly recommeded, especially when not using HTC-Vive
-    bemobil_config.bids_motioncfg_custom        = 'bids_motioncfg_mobiworkshop';
+    % custom function names - customization highly recommeded
     bemobil_config.bids_motionconvert_custom    = 'bids_motionconvert_mobiworkshop';
     bemobil_config.bids_parsemarkers_custom     = 'bids_parsemarkers_mobiworkshop';
 
-Here the last seven fields are used speficially for bids processing. So, you can leave them unspecified if you go the direct path from .xdf to .set and don't need to use BeMoBIL BIDS tools.
+Here the last six fields are used speficially for bids processing. So, you can leave them unspecified if you go the direct path from .xdf to .set and don't need to use BeMoBIL BIDS tools.
 
-The last three fields are needed when you want to operate on the motion or event data more closely and will be described later in section **Custom functions used for .xdf to BIDS conversion**. Custom functions are essential for motion setups other than HTC Vive and also for parsing events properly. Even when it works without custom functions, it is highly recommened that one looks are each default files (bemobil_bids_motioncfg.m, bemobil_bids_motionconvert.m, bemobil_bids_parsemarkers.m) to double check what happens. 
+The last two fields are needed when you want to operate on the motion or event data more closely and will be described later in section **Custom functions used for .xdf to BIDS conversion**. Custom functions are essential for sharing data with a full set of metadata and also for parsing events properly. Even when it works without custom functions, it is highly recommended that one looks at each default files (bemobil_bids_motionconvert.m, bemobil_bids_parsemarkers.m) to double check what happens. 
 Now some more detailed description of the four BIDS specific fields below...
-
 
        bemobil_config.bids_data_folder     = '1_BIDS-data\';  
 
@@ -234,32 +230,15 @@ Finally, you can now call function **bemobil_xdf2bids.m** with all three of the 
         bemobil_xdf2bids(bemobil_config, generalinfo, subjectData)
 
 
+### 4. Specify EEG metadata 
+  
+### 5. Specify motion metadata 
+
+
 ## Custom functions used for .xdf to BIDS conversion 
 
-### 1. Motion configuration and conversion script 
-The two files below (one script and one function) can be replaced by custom mfiles. What they do is to figure out which streams are associated with which object and which channels are associated with which types of motion data (for instance, is that channel containing position x coordinates or y anlges in euler rotations). Motion data collected in BeMoBIL usually come in quaternions, which have to be converted to Euler angles.
-
-- **bemobil_bids_motioncfg.m**   
-  default motion specific configuration    
-  
-      % copy general fields 
-      motioncfg       = cfg; 
-
-      % data type and acquisition label
-      motioncfg.datatype                                = 'motion';
-      motioncfg.acq                                     = 'ViveTrackers';
-
-      % motion specific fields in json
-      motioncfg.motion.Manufacturer                     = 'HTC-VIVE';
-      motioncfg.motion.ManufacturersModelName           = 'VIVE Pro';
-      motioncfg.motion.RecordingType                    = 'continuous'; 
-
-      % coordinate system
-      motioncfg.coordsystem.MotionCoordinateSystem      = 'RUF';
-      motioncfg.coordsystem.MotionRotationRule          = 'left-hand'; 
-      motioncfg.coordsystem.MotionRotationOrder         = 'ZXY'; 
-
-The default configuration file above is used to specify metadata about the motion recording setup and the coordinate system that your motion data uses. If any of the information above deviates from your data set, this file has to be replaced with a custom file. This is best done by copy pasting the content of bemobil_bids_motioncfg.m, modifying the fileds, and renaming it. Then you can specify the name of the custom file in bemobil_config.bids_motioncfg. The script also takes the header information to construct channel information for motion data. The header is first read from the .xdf data and then modified by the 'bemobil_bids_motionconvert.m' below, which can also be replaced with a custom function. 
+### 1. Motion conversion function 
+This function can be replaced by custom mfiles. What it does is to figure out which streams are associated with which object and which channels are associated with which types of motion data (for instance, is that channel containing position x coordinates or y anlges in euler rotations). Motion data collected in BeMoBIL usually come in quaternions, which have to be converted to Euler angles.
 
 - **bemobil_bids_motionconvert.m**  
   deafault function for processing the motion data (e.g., quat2eul conversion)
