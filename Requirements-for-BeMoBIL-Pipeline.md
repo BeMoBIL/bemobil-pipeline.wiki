@@ -1,7 +1,7 @@
 BeMoBIL Pipeline requires the following to be installed to optimally operate : 
 
 # MATLAB 
-##List of Matlab toolboxes required 
+## List of Matlab toolboxes required 
 - signal processing 
 - statistics
 
