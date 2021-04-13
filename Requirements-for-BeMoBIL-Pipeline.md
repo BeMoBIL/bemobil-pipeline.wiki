@@ -15,7 +15,7 @@ The pipeline was created using [EEGLAB](https://github.com/sccn/eeglab) version 
 - Standard plugins: Clone recursively (git clone -recursive) or install via the EEGLAB plugin manager
 - Zapline from [NoiseTools](http://audition.ens.fr/adc/NoiseTools/src/)
 - AMICA, see the website of [Jason Palmer](https://sccn.ucsd.edu/~jason/) for setup
-- bids-matlab-tools (bemobil_bids2set requires an unofficial version here [link to repository])
+- [bids-matlab-tools](https://github.com/sccn/bids-matlab-tools)
 
 # Other tools 
-- FieldTrip ([https://github.com/fieldtrip/fieldtrip])
+- [FieldTrip](https://github.com/fieldtrip/fieldtrip)
