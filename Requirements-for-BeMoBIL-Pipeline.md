@@ -16,6 +16,7 @@ The pipeline was created using [EEGLAB](https://github.com/sccn/eeglab) version 
 - Zapline from [NoiseTools](http://audition.ens.fr/adc/NoiseTools/src/)
 - AMICA, see the website of [Jason Palmer](https://sccn.ucsd.edu/~jason/) for setup
 - [bids-matlab-tools](https://github.com/sccn/bids-matlab-tools)
+- [bva-io](https://github.com/arnodelorme/bva-io)
 
 # Other tools 
 - [FieldTrip](https://github.com/fieldtrip/fieldtrip)
