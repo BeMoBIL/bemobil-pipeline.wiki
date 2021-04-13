@@ -18,4 +18,4 @@ The pipeline was created using [EEGLAB](https://github.com/sccn/eeglab) version 
 - bids-matlab-tools (bemobil_bids2set requires an unofficial version here [link to repository])
 
 # Other tools 
-FieldTrip (bemobil_bids2set requires an unofficial version here [link to repository])
+- FieldTrip ([https://github.com/fieldtrip/fieldtrip])
