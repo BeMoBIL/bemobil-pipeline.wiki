@@ -13,4 +13,3 @@
 [bidstoolsXB]: https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-XDF2BIDS
 [bidstoolsBS]: https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-BIDS2SET
 [bidstoolsMotionConvert]: https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-custom-motion-conversion
-[bidstoolsEventParsing]: 
