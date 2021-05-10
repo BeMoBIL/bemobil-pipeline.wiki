@@ -2,21 +2,26 @@ BeMoBIL pipeline requires the following to be installed to optimally operate.
 Except for the Matlab version & toolboxes, all of the tools the pipeline depends on can be downloaded from here (link to the BeMoBIL EEGLAB repository?). 
 
 # MATLAB 
-The pipeline was created using Matlab 20XX. Recommended 20XX or above. 
+The pipeline was created using Matlab 2019. Recommended 2019a or above. 
 
 ## List of Matlab toolboxes required 
 - Signal Processing Toolbox
 - Statistics and Machine Learning Toolbox
 
 # EEGLAB
-The pipeline was created using [EEGLAB](https://github.com/sccn/eeglab) version v2021. Recommended v2021 or above.
+The pipeline was created using [EEGLAB](https://github.com/sccn/eeglab) version v2021.
+Tested in v2020 and v2021. Recommended v2020 or above.
  
 ## List of EEGLAB Plug-ins required
 - Standard plugins: Clone recursively (git clone -recursive) or install via the EEGLAB plugin manager
-- Zapline from [NoiseTools](http://audition.ens.fr/adc/NoiseTools/src/)
 - AMICA, see the website of [Jason Palmer](https://sccn.ucsd.edu/~jason/) for setup
 - [bids-matlab-tools](https://github.com/sccn/bids-matlab-tools)
-- [bva-io](https://github.com/arnodelorme/bva-io)
+- [bva-io](https://github.com/arnodelorme/bva-io) 
+- [FieldTrip](https://github.com/fieldtrip/fieldtrip) for data2bids and dipole fitting. LITE is also fine, sufficiently new version (from April 2021 onwards)
 
 # Other tools 
-- [FieldTrip](https://github.com/fieldtrip/fieldtrip)
+- Zapline from [NoiseTools](http://audition.ens.fr/adc/NoiseTools/src/)
+
+# For MoBI Workshop May 2021
+- [Unfold Toolbox](https://github.com/unfoldtoolbox/unfold/archive/refs/heads/master.zip) up-to-date version
+- [Eye-EEG extension for EEGLAB](https://github.com/olafdimigen/eye-eeg/archive/refs/heads/master.zip) v0.85
