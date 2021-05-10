@@ -9,8 +9,8 @@ The pipeline was created using Matlab 2019. Recommended 2019a or above.
 - Statistics and Machine Learning Toolbox
 
 # EEGLAB
-The pipeline was created using [EEGLAB](https://github.com/sccn/eeglab) version v2021.
-Tested in v2020 and v2021. Recommended v2020 or above.
+The pipeline was created using [EEGLAB](https://github.com/sccn/eeglab) version v2020.
+Recommended versions v2020 or above.
  
 ## List of EEGLAB Plug-ins required
 - Standard plugins: Clone recursively (git clone -recursive) or install via the EEGLAB plugin manager
@@ -23,5 +23,6 @@ Tested in v2020 and v2021. Recommended v2020 or above.
 - Zapline from [NoiseTools](http://audition.ens.fr/adc/NoiseTools/src/)
 
 # For MoBI Workshop May 2021
+The following are required for hands-on sessions on DAY 3 of MoBI Workshop 1.0 on May 25-27 2021.
 - [Unfold Toolbox](https://github.com/unfoldtoolbox/unfold/archive/refs/heads/master.zip) up-to-date version
 - [Eye-EEG extension for EEGLAB](https://github.com/olafdimigen/eye-eeg/archive/refs/heads/master.zip) v0.85
