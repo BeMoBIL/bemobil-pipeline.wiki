@@ -13,11 +13,12 @@ The pipeline was created using [EEGLAB](https://github.com/sccn/eeglab) version 
 Recommended v2020 or above.
  
 ## List of EEGLAB Plug-ins required
+See also documentation for [EEGLAB Plugin Manager](https://sccn.ucsd.edu/eeglab/plugin_uploader/plugin_list_all.php)   
 - Standard plugins: Clone recursively (git clone -recursive) or install via the EEGLAB plugin manager
 - AMICA, see the website of [Jason Palmer](https://sccn.ucsd.edu/~jason/) for setup
 - [bids-matlab-tools](https://github.com/sccn/bids-matlab-tools)
 - [bva-io](https://github.com/arnodelorme/bva-io) 
-- [FieldTrip](https://github.com/fieldtrip/fieldtrip) for data2bids and dipole fitting. LITE is also fine, sufficiently new version (from April 2021 onwards)
+- [FieldTrip](https://github.com/fieldtrip/fieldtrip) for data2bids sufficiently new version (from April 2021 onwards, LITE is also good)
 
 # Other tools 
 - Zapline from [NoiseTools](http://audition.ens.fr/adc/NoiseTools/src/)
