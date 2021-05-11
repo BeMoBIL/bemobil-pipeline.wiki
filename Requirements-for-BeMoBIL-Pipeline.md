@@ -32,3 +32,4 @@ See also documentation for [EEGLAB Plugin Manager](https://sccn.ucsd.edu/eeglab/
 The following are required for hands-on sessions on DAY 3 of MoBI Workshop 1.0 on May 25-27 2021.
 - [Unfold Toolbox](https://github.com/unfoldtoolbox/unfold/archive/refs/heads/master.zip) up-to-date version
 - [Eye-EEG extension for EEGLAB](https://github.com/olafdimigen/eye-eeg/archive/refs/heads/master.zip) v0.85
+- [Brainstorm](https://github.com/brainstorm-tools/brainstorm3)
