@@ -7,7 +7,7 @@ The pipeline was created using Matlab R2019. Recommended R2019a or above.
 ## List of Matlab toolboxes required 
 - Signal Processing Toolbox
 - Statistics and Machine Learning Toolbox
-- Optimization toolbox
+- Optimization Toolbox
 
 # EEGLAB
 The pipeline was created using [EEGLAB](https://github.com/sccn/eeglab) version v2020.
