@@ -20,13 +20,13 @@ See also documentation for [EEGLAB Plugin Manager](https://sccn.ucsd.edu/eeglab/
   [Clean_rawdata](https://github.com/sccn/clean_rawdata/wiki)  
   [dipfit](https://sccn.ucsd.edu/eeglab/plugins/dipfit3.7.zip)  
   [firfilt](https://github.com/widmann/firfilt)  
-- AMICA, see the website of [Jason Palmer](https://sccn.ucsd.edu/~jason/amica_web.html) for setup. The MPICH installation file comes with the plugin when downloading AMICA via the EEGLAB plugin manager
+- AMICA, see the website of [Jason Palmer](https://sccn.ucsd.edu/~jason/amica_web.html) for setup. The MPICH installation file comes with the plugin when downloading AMICA via the EEGLAB plugin manager. 
 - [bids-matlab-tools](https://github.com/sccn/bids-matlab-tools)
 - [bva-io](https://github.com/arnodelorme/bva-io) 
-- [FieldTrip](https://github.com/fieldtrip/fieldtrip) for data2bids sufficiently new version (from April 2021 onwards, LITE via the EEGLAB plugin manager is also good)
+- [FieldTrip](https://github.com/fieldtrip/fieldtrip) of FieldTrip LITE for data2bids sufficiently new version (from April 2021 onwards, LITE via the EEGLAB plugin manager is also good)
 
 # Other tools 
-- Zapline from [NoiseTools](http://audition.ens.fr/adc/NoiseTools/src/)
+- [NoiseTools](http://audition.ens.fr/adc/NoiseTools/src/) for line noise removal 
 
 # For MoBI Workshop May 2021
 The following are required for hands-on sessions on DAY 3 of MoBI Workshop 1.0 on May 25-27 2021.
