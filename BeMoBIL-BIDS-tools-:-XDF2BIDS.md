@@ -181,6 +181,19 @@ The next step is to specify general metadata about the data set. Every data set 
     general_info.task                                    = bemobil_config.bids_task_label;  
 
 
+### 3. Specify eeg metadata   
+    eeg_info.eeg.PowerLineFrequency                       = 50;                    
+    eeg_info.eeg.EEGReference                            = 'FCz';  
+
+### 4. Specify motion metadata    
+    % data type and acquisition label   
+    motion_info.acq                                     = 'PhS';  
+
+    % motion specific fields in json  
+    motion_info.motion.Manufacturer                     = 'PhaseSpace';  
+    motion_info.motion.ManufacturersModelName           = 'Impulse X2';  
+    motion_info.motion.RecordingType                    = 'continuous';  
+
 ### 5. Specify participant information  
 
 Finally, participant information is **recommended** to be specified also following the description in [BIDS page for modality agnostic files](https://bids-specification.readthedocs.io/en/stable/03-modality-agnostic-files.html).
@@ -216,13 +229,14 @@ This part above is going to be used in writing a Json file for participant data.
                        76,     34,     'M',    'young',    'R' ; ...
                        78,     33,     'M',    'young',    'R' };
 
-Note that the first column of this table is reserved for numerical IDs of the participants. It is then followed by the names of variables you have described in **subject_info.fields**. 
+Note that the first column of this table is reserved for numerical IDs of the participants. It is then followed by the names of variables you have described in **subject_info.fields**.   
 
-Finally, you can now call function **bemobil_xdf2bids.m** with all three of the structs above as inputs. 
+
+### 6. Convert  
+
+Finally, you can now call function **bemobil_xdf2bids.m** with all of the structs above as inputs. If you skip the metadata, the first two inputs "bemobil_config" and "numericalIDs" will suffice.
 
         bemobil_xdf2bids(bemobil_config, numericalIDs, 'general_metadata', general_info, 'motion_metadata', motion_info, 'eeg_metadata', eeg_info, 'participant_metadata', subject_info)
-
-
 
 
 
