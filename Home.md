@@ -4,7 +4,16 @@ A guide to setting up the necessary tools for the pipeline can be found [here](h
 
 Following is an example of the BeMoBIL pipeline output :   
 
-<a href="url"><img src="https://github.com/BeMoBIL/bemobil-pipeline/blob/bemobil_bids/resources/mainwiki/bp_wiki_1.png" width="450" ></a>  
+    Data/
+        0_source-data
+        1_BIDS-data
+        2_raw-EEGLAB
+        3_EEG-preprocessing
+        4_spatial-filters 
+        5_single-subject-EEG-analysis
+        6_single-subject-motion-analysis  
+
+
 
 When the source data is in .xdf format, you can use [bemobil_xdf2bids](https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-XDF2BIDS) to first convert it to BIDS. Otherwise, we encourage you to first have it ready in [BIDS](https://bids.neuroimaging.io/) using tools provided by [FieldTrip](https://github.com/fieldtrip) or [EEGlab](https://github.com/sccn/bids-matlab-tools).   
 
