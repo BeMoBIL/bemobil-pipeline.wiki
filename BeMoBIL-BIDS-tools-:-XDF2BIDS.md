@@ -25,38 +25,38 @@ Stephen Cobeldick (2021). [Natural-Order Filename Sort](https://www.mathworks.co
 
 ## Naming and organizing your files
 
-Assuming that you have some experience with BeMoBIL pipelne and know how to organize your data so that the standard mobilab import can deal with it, you are good to go. Otherwise, it is worth taking time into how file names are broken down to different components before BIDS conversion and after.
+Assuming that you have some experience with BeMoBIL pipelne and know how to organize your data so that the standard mobilab import can deal with it, you are good to go. Otherwise, it is worth taking time to look into how file names are broken down to different components before BIDS conversion and after.
 
-If you have been using the standard import in the pipeline already, your source data would look something like this (in this case, there are two sessions per participant. One where they walk, one where they stand) :   
+First, name your source data to look something like this (in this case, there are two sessions per participant. One where they walk, one where they stand) :   
 
     0_source-data/
-         *vp_*64/*vp_*64_*walk*.xdf  
+         **vp_**64/**vp_**64_**walk**.xdf  
          vp_64/vp_64_stand.xdf  
 
          vp_66/vp_66_walk.xdf  
          vp_66/vp_66_stand.xdf  
 
-The components come from bemobil config fields 'filename_prefix' (*vp_*) and 'session_names' (*walk*, *stand*). 
+The components come from bemobil config fields 'filename_prefix' (**vp_**) and 'session_names' (**walk**, **stand**). 
 Note that the entry for 'session_names' is a cell that contains the session name strings. When there is only one session, this will be just a 1x1 cell with one string element (e.g., bemobil_config.session_names = {'walk'}). For multi-run cases, please scroll down this page and read the corresponding subsection. This deals with what to do when one continuous recording has been broken down into multiple files. 
 
 Below is what the files look like after conversion. Now the EEG and motion data that was in a single .xdf file are separated into different files in their own BIDS formats (metadata files omitted in this example). 
 BIDS has this field called 'bids_task_label' that will look like this for BIDS-formatted files after conversion.
 
     1_BIDS-data/
-        sub-064/ses-walk/eeg/sub-064_ses-walk_task-*walking*_eeg.eeg
-        sub-064/ses-walk/beh/sub-064_ses-walk_task-*walking*_motion.tsv 
-        sub-064/ses-stand/eeg/sub-064_ses-stand_task-*walking*_eeg.eeg
-        sub-064/ses-stand/beh/sub-064_ses-stand_task-*walking*_motion.tsv
+        sub-064/ses-walk/eeg/sub-064_ses-walk_task-**walking**_eeg.eeg
+        sub-064/ses-walk/beh/sub-064_ses-walk_task-walking_motion.tsv 
+        sub-064/ses-stand/eeg/sub-064_ses-stand_task-walking_eeg.eeg
+        sub-064/ses-stand/beh/sub-064_ses-stand_task-walking_motion.tsv
 
-        sub-066/ses-walk/eeg/sub-066_ses-walk_task-*walking*_eeg.eeg
-        sub-066/ses-walk/beh/sub-066_ses-walk_task-*walking*_motion.tsv
-        sub-066/ses-stand/eeg/sub-066_ses-stand_task-*walking*_eeg.eeg
-        sub-066/ses-stand/beh/sub-066_ses-stand_task-*walking*_motion.tsv
+        sub-066/ses-walk/eeg/sub-066_ses-walk_task-walking_eeg.eeg
+        sub-066/ses-walk/beh/sub-066_ses-walk_task-walking_motion.tsv
+        sub-066/ses-stand/eeg/sub-066_ses-stand_task-walking_eeg.eeg
+        sub-066/ses-stand/beh/sub-066_ses-stand_task-walking_motion.tsv
 
 
-The name is taken from the BIDS-specific config field called 'bids_task_label'. This label can differ from the 'session_names' entry, and the 'session_names' entry will not be visible at this step when there is only one session, because *_ses-* entity will be omitted. This is again, detailed later in the document. Note that, the 'bids_task_label' text will not appear again after you convert from BIDS to set. However, when you are converting the data set to BIDS in order to share it, we recommend you make it informative enough for people who do not know the data set. For example, using string "VirtualWalkOnStraightLines" instead of "VNE1" is more desirable. 'bids_task_label' field exists also because, unlike the pipeline, BIDS does not allow usage of certain characters in task labels. For instance, 'VN_E1' is OK to use in the BeMoBIL pipeline but BIDS does not work well with 'task-VN_E1' because '_' will be confused with the '_' that mark the end of the value. 
+The name is taken from the BIDS-specific config field called 'bids_task_label'. This label can differ from the 'session_names' entry, and the 'session_names' entry will not be visible at this step when there is only one session, because **_ses-** entity will be omitted. This is again, detailed later in the document. Note that, the 'bids_task_label' text will not appear again after you convert from BIDS to set. However, when you are converting the data set to BIDS in order to share it, we recommend you make it informative enough for people who do not know the data set. For example, using string "VirtualWalkOnStraightLines" instead of "VNE1" is more desirable. 'bids_task_label' field exists also because, unlike the pipeline, BIDS does not allow usage of certain characters in task labels. For instance, 'VN_E1' is OK to use in the BeMoBIL pipeline but BIDS does not work well with 'task-VN_E1' because '_' will be confused with the '_' that mark the end of the value. 
 
-And then, if you later convert the unisession BIDS data to BeMoBIL compatible .set files, it will look like this (.fdt files omitted for brevity). Note that now there is an additional *merged_EEG.set* file per participant, that has both sessions merged. We are currently not providing the option to merge motion data across sessions, as there is typically a mismatch between the number of motion channels present in the data.
+And then, if you later convert the unisession BIDS data to BeMoBIL compatible .set files, it will look like this (.fdt files omitted for brevity). Note that now there is an additional **merged_EEG.set** file per participant, that has both sessions merged. We are currently not providing the option to merge motion data across sessions, as there is typically a mismatch between the number of motion channels present in the data.
 
         2_raw-EEGLAB/
            vp_64/vp_64_walk_EEG.set  
