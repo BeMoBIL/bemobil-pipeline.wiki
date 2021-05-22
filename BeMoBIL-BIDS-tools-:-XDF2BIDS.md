@@ -30,20 +30,21 @@ Assuming that you have some experience with BeMoBIL pipelne and know how to orga
 First, name your source data to look something like this (in this case, there are two sessions per participant. One where they walk, one where they stand) :   
 
     0_source-data/
-         **vp_**64/**vp_**64_**walk**.xdf  
+         vp_64/vp_64_walk.xdf  
          vp_64/vp_64_stand.xdf  
 
          vp_66/vp_66_walk.xdf  
          vp_66/vp_66_stand.xdf  
 
-The components come from bemobil config fields 'filename_prefix' (**vp_**) and 'session_names' (**walk**, **stand**). 
+The components come from bemobil config fields 'filename_prefix' (**vp_**) and 'session_names' (**walk**, **stand**).  
+The schematic formula of expected file name is [**vp_** + num2str(numericalID) + _ + **walk** + .xdf].  
 Note that the entry for 'session_names' is a cell that contains the session name strings. When there is only one session, this will be just a 1x1 cell with one string element (e.g., bemobil_config.session_names = {'walk'}). For multi-run cases, please scroll down this page and read the corresponding subsection. This deals with what to do when one continuous recording has been broken down into multiple files. 
 
 Below is what the files look like after conversion. Now the EEG and motion data that was in a single .xdf file are separated into different files in their own BIDS formats (metadata files omitted in this example). 
-BIDS has this field called 'bids_task_label' that will look like this for BIDS-formatted files after conversion.
+BIDS has this field called 'bids_task_label' that will look like this ('task-*walking*') for BIDS-formatted files after conversion.
 
     1_BIDS-data/
-        sub-064/ses-walk/eeg/sub-064_ses-walk_task-**walking**_eeg.eeg
+        sub-064/ses-walk/eeg/sub-064_ses-walk_task-walking_eeg.eeg
         sub-064/ses-walk/beh/sub-064_ses-walk_task-walking_motion.tsv 
         sub-064/ses-stand/eeg/sub-064_ses-stand_task-walking_eeg.eeg
         sub-064/ses-stand/beh/sub-064_ses-stand_task-walking_motion.tsv
