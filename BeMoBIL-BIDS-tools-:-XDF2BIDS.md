@@ -103,8 +103,8 @@ The first section writes the struct "bemobil_config" with some bids-specific fie
 
     bemobil_config.study_folder             = 'M:\8_Conferences\MoBI Workshop\data\';
     bemobil_config.filename_prefix          = 'vp_';
-    bemobil_config.raw_data_folder          = '0_raw-data\';
-    bemobil_config.filenames                = {'walk'}; 
+    bemobil_config.source_data_folder       = '0_source-data\';
+    bemobil_config.session_names            = {'walk'};  
     bemobil_config.rigidbody_streams        = {'PhaseSpace_Rigid1','PhaseSpace_Rigid2', 'PhaseSpace_Rigid3', ...
                                                'PhaseSpace_Rigid4','PhaseSpace_Rigid5', 'PhaseSpace_Rigid6', ...
                                                'PhaseSpace_Rigid7','PhaseSpace_Rigid8', 'PhaseSpace_Rigid9'};
@@ -113,17 +113,16 @@ The first section writes the struct "bemobil_config" with some bids-specific fie
     % bids fields 
     bemobil_config.bids_data_folder         = '1_BIDS-data\';
     bemobil_config.bids_rbsessions          = true(1,numel(bemobil_config.rigidbody_streams));
-    bemobil_config.bids_eegkeyword          = {'BrainVision'}; 
-    bemobil_config.bids_tasklabel           = 'walking';
+    bemobil_config.bids_eeg_keyword         = {'BrainVision'}; 
+    bemobil_config.bids_task_label          = 'walking';
     
     % custom function names - customization highly recommeded
     bemobil_config.bids_motionconvert_custom    = 'bids_motionconvert_mobiworkshop';
     bemobil_config.bids_parsemarkers_custom     = 'bids_parsemarkers_mobiworkshop';
 
-Here the last six fields are used speficially for bids processing. So, you can leave them unspecified if you go the direct path from .xdf to .set and don't need to use BeMoBIL BIDS tools.
 
 The last two fields are needed when you want to operate on the motion or event data more closely and will be described later in section **Custom functions used for .xdf to BIDS conversion**. Custom functions are essential for sharing data with a full set of metadata and also for parsing events properly. Even when it works without custom functions, it is highly recommended that one looks at each default files (bemobil_bids_motionconvert.m, bemobil_bids_parsemarkers.m) to double check what happens. 
-Now some more detailed description of the four BIDS specific fields below...
+Some more detailed description of the four BIDS specific fields below.
 
        bemobil_config.bids_data_folder     = '1_BIDS-data\';  
 
@@ -139,14 +138,14 @@ default value : LOGICAL ones of size numel(filenames) X numel(rigidbody_streams)
 This indicates which streams are included in repective recording sessions. For instance, in the example above, playerTransform might only be present in session 'VR', so the first row '1,1,1,1' means all rigidbody streams are present in 'VR' session but the '1,0,0,0' in the second row means only the first type of rigidbody is in session 'desktop'.
        
       
-      bemobil_config.bids_eegkeyword      = {'EEG'}; 
+      bemobil_config.bids_eeg_keyword      = {'EEG'}; 
        
 type : Cell  
 default value : {'EEG'}  
 A cell containing the keyword to be used to identify EEG stream.
 
 
-       bemobil_config.bids_tasklabel      = 'walking';
+       bemobil_config.bids_task_label      = 'walking';
 
 type : STRING  
 default value : 'defaulttask'  
@@ -157,76 +156,74 @@ Task label to be used in constructing bids filenames with no '_' or '-' characte
 
 The next step is to specify general metadata about the data set. Every data set in BIDS **must** include this information about the authors, institution, and the task. For details please refer to [BIDS page for modality agnostic files](https://bids-specification.readthedocs.io/en/stable/03-modality-agnostic-files.html).
 
-    generalinfo = [];
+    general_info = [];
 
     % root directory (where you want your bids data to be saved)
-    generalinfo.bidsroot                                = fullfile(bemobil_config.study_folder, bemobil_config.bids_data_folder); 
+    general_info.bidsroot                                = fullfile(bemobil_config.study_folder, bemobil_config.bids_data_folder); 
 
     % required for dataset_description.json
-    generalinfo.dataset_description.Name                = 'Walking task in the young and old';
-    generalinfo.dataset_description.BIDSVersion         = 'unofficial extension';
+    general_info.dataset_description.Name                = 'Walking task in the young and old';
+    general_info.dataset_description.BIDSVersion         = 'unofficial extension';
 
     % optional for dataset_description.json
-    generalinfo.dataset_description.License             = 'n/a';
-    generalinfo.dataset_description.Authors             = 'JP & KG';
-    generalinfo.dataset_description.Acknowledgements    = 'Acknowledgements here';
-    generalinfo.dataset_description.Funding             = 'n/a';
-    generalinfo.dataset_description.ReferencesAndLinks  = 'n/a';
-    generalinfo.dataset_description.DatasetDOI          = 'n/a';
+    general_info.dataset_description.License             = 'n/a';
+    general_info.dataset_description.Authors             = 'JP & KG';
+    general_info.dataset_description.Acknowledgements    = 'Acknowledgements here';
+    general_info.dataset_description.Funding             = 'n/a';
+    general_info.dataset_description.ReferencesAndLinks  = 'n/a';
+    general_info.dataset_description.DatasetDOI          = 'n/a';
 
     % general information shared across modality specific json files 
-    generalinfo.InstitutionName                         = 'Technische Universitaet zu Berlin';
-    generalinfo.InstitutionalDepartmentName             = 'Biological Psychology and Neuroergonomics';
-    generalinfo.InstitutionAddress                      = 'Strasse des 17. Juni 135, 10623, Berlin, Germany';
-    generalinfo.TaskDescription                         = 'Participants walked repeatedly on a straight path.';
-    generalinfo.task                                    = bemobil_config.bids_tasklabel;  
+    general_info.InstitutionName                         = 'Technische Universitaet zu Berlin';
+    general_info.InstitutionalDepartmentName             = 'Biological Psychology and Neuroergonomics';
+    general_info.InstitutionAddress                      = 'Strasse des 17. Juni 135, 10623, Berlin, Germany';
+    general_info.TaskDescription                         = 'Participants walked repeatedly on a straight path.';
+    general_info.task                                    = bemobil_config.bids_task_label;  
 
 
-### 3. Specify participant information  
+### 5. Specify participant information  
 
 Finally, participant information is **recommended** to be specified also following the description in [BIDS page for modality agnostic files](https://bids-specification.readthedocs.io/en/stable/03-modality-agnostic-files.html).
 
     % here describe the fields in the participant file
     % for numerical values  : 
-    %       subjectData.fields.[insert your field name here].Description    = 'describe what the field contains';
-    %       subjectData.fields.[insert your field name here].Unit           = 'write the unit of the quantity';
+    %       subject_info.fields.[insert your field name here].Description    = 'describe what the field contains';
+    %       subject_info.fields.[insert your field name here].Unit           = 'write the unit of the quantity';
     % for values with discrete levels :
-    %       subjectData.fields.[insert your field name here].Description    = 'describe what the field contains';
-    %       subjectData.fields.[insert your field name here].Levels.[insert the name of the first level] = 'describe  what the level means';
-    %       subjectData.fields.[insert your field name here].Levels.[insert the name of the Nth level]   = 'describe what the level means';
+    %       subject_info.fields.[insert your field name here].Description    = 'describe what the field contains';
+    %       subject_info.fields.[insert your field name here].Levels.[insert the name of the first level] = 'describe  what the level means';
+    %       subject_info.fields.[insert your field name here].Levels.[insert the name of the Nth level]   = 'describe what the level means';
     %--------------------------------------------------------------------------
-    subjectData.fields.age.Description          = 'age of the participant'; 
-    subjectData.fields.age.Unit                 = 'years'; 
-    subjectData.fields.sex.Description          = 'sex of the participant'; 
-    subjectData.fields.sex.Levels.M             = 'male'; 
-    subjectData.fields.sex.Levels.F             = 'female'; 
-    subjectData.fields.group.Description        = 'experiment group';
-    subjectData.fields.group.Levels.young       = 'younger participants under 40';
-    subjectData.fields.group.Levels.old         = 'older participants over 65';
-    subjectData.fields.handedness.Description    = 'handedness of the participant';
-    subjectData.fields.handedness.Levels.R       = 'right-handed';
-    subjectData.fields.handedness.Levels.L       = 'left-handed';
+    subject_info.fields.age.Description          = 'age of the participant'; 
+    subject_info.fields.age.Unit                 = 'years'; 
+    subject_info.fields.sex.Description          = 'sex of the participant'; 
+    subject_info.fields.sex.Levels.M             = 'male'; 
+    subject_info.fields.sex.Levels.F             = 'female'; 
+    subject_info.fields.group.Description        = 'experiment group';
+    subject_info.fields.group.Levels.young       = 'younger participants under 40';
+    subject_info.fields.group.Levels.old         = 'older participants over 65';
+    subject_info.fields.handedness.Description    = 'handedness of the participant';
+    subject_info.fields.handedness.Levels.R       = 'right-handed';
+    subject_info.fields.handedness.Levels.L       = 'left-handed';
 
 This part above is going to be used in writing a Json file for participant data. The role of the Json file is to describe the names and values of the variables that are considered to be "participant information". For generic fields such as age and sex, this kind of description may appear redundant, but the importance becomes obvious when we consider fields that are specific to the experiment, such as "group". Once you have identified and described all variables to be saved as participant information, you can start filling out the table below. 
 
     % names of the columns - 'nr' column is just the numerical IDs of subjects
     %                         do not change the name of this column 
-    subjectData.cols = {'nr',   'age',  'sex',  'group',    'handedness'};
-    subjectData.data = {64,     71,     'F',    'old',      'R' ; ...
+    subject_info.cols = {'nr',   'age',  'sex',  'group',    'handedness'};
+    subject_info.data = {64,     71,     'F',    'old',      'R' ; ...
                        66,     67,     'M',    'old',      'R' ; ...
                        76,     34,     'M',    'young',    'R' ; ...
                        78,     33,     'M',    'young',    'R' };
 
-Note that the first column of this table is reserved for numerical IDs of the participants. It is then followed by the names of variables you have described in **subjecData.fields**. 
+Note that the first column of this table is reserved for numerical IDs of the participants. It is then followed by the names of variables you have described in **subject_info.fields**. 
 
 Finally, you can now call function **bemobil_xdf2bids.m** with all three of the structs above as inputs. 
 
-        bemobil_xdf2bids(bemobil_config, generalinfo, subjectData)
+        bemobil_xdf2bids(bemobil_config, numericalIDs, 'general_metadata', general_info, 'motion_metadata', motion_info, 'eeg_metadata', eeg_info, 'participant_metadata', subject_info)
 
 
-### 4. Specify EEG metadata 
-  
-### 5. Specify motion metadata 
+
 
 
 ## Custom functions used for .xdf to BIDS conversion 
