@@ -17,5 +17,16 @@ Following is an example of the BeMoBIL pipeline output :
 
 When the source data is in .xdf format, you can use [bemobil_xdf2bids](https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-XDF2BIDS) to first convert it to BIDS. Otherwise, we encourage you to first have it ready in [BIDS](https://bids.neuroimaging.io/) using tools provided by [FieldTrip](https://github.com/fieldtrip) or [EEGlab](https://github.com/sccn/bids-matlab-tools).   
 
+For getting started, we recommend you to have a look at the following three scripts in the root directory of the pipeline. 
+
+    example_bemobil_process_all_EEG_data.m
+    example_bemobil_process_all_motion_data.m
+    example_bemobil_config.m
+
+Scripts **example_bemobil_process_all_EEG_data.m** and **example_bemobil_process_all_motion_data.m** will both load **example_bemobil_config.m**. So the configuration file serves as the summary of settings used throughout the pipeline. For customizing, please read through the comments in **example_bemobil_config.m**. There is one more mfile prefixed by **example_**, which is
+
+    example_bids_metadata.m 
+
+This script contains the metadata struct that one can enter as input to **bemobil_xdf2bids.m**. You may skip this step by commenting out corresponding lines in **example_bemobil_process_all_EEG_data.m** which contains codes that import data. Specific instruction is given as comments. If you already have your data in BIDS, you can as well skip this part.  
 
 If you have any comments, questions, or suggestions, please write an email to marius.s.klug@gmail.com!
