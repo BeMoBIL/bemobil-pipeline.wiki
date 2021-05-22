@@ -25,38 +25,56 @@ Stephen Cobeldick (2021). [Natural-Order Filename Sort](https://www.mathworks.co
 
 ## Naming and organizing your files
 
-Assuming that you have some experience with BeMoBIL pipelne and know how to organize your data so that the standard mobilab import can deal with it, you are good to go. 
-But there is notable difference between BeMoBIL and BIDS conventions in how file names are broken down to different components.
+Assuming that you have some experience with BeMoBIL pipelne and know how to organize your data so that the standard mobilab import can deal with it, you are good to go. Otherwise, it is worth taking time into how file names are broken down to different components before BIDS conversion and after.
 
-If you have been using the standard import in the pipeline already, your source data would look something like this :   
+If you have been using the standard import in the pipeline already, your source data would look something like this (in this case, there are two sessions per participant. One where they walk, one where they stand) :   
 
-<a href="url"><img src="https://github.com/sjeung/bemobil-pipeline/blob/bemobil_bids/resources/bidstools/unises1.png" width="450" ></a>  
+    0_source-data/
+         *vp_*64/*vp_*64_*walk*.xdf  
+         vp_64/vp_64_stand.xdf  
 
-The components come from bemobil config fields 'filename_prefix' and 'filenames'. 
-Note that we are now assuming that there is the entry in 'filenames' is a cell that contains only one name. For multi-session and multi-run cases, please scroll down this page and read the corresponding subsection. This also deals with what to do when one continuous recording has been broken down into multiple files. 
+         vp_66/vp_66_walk.xdf  
+         vp_66/vp_66_stand.xdf  
+
+The components come from bemobil config fields 'filename_prefix' (*vp_*) and 'session_names' (*walk*, *stand*). 
+Note that the entry for 'session_names' is a cell that contains the session name strings. When there is only one session, this will be just a 1x1 cell with one string element (e.g., bemobil_config.session_names = {'walk'}). For multi-run cases, please scroll down this page and read the corresponding subsection. This deals with what to do when one continuous recording has been broken down into multiple files. 
+
+Below is what the files look like after conversion. Now the EEG and motion data that was in a single .xdf file are separated into different files in their own BIDS formats (metadata files omitted in this example). 
+BIDS has this field called 'bids_task_label' that will look like this for BIDS-formatted files after conversion.
+
+    1_BIDS-data/
+        sub-064/ses-walk/eeg/sub-064_ses-walk_task-*walking*_eeg.eeg
+        sub-064/ses-walk/beh/sub-064_ses-walk_task-*walking*_motion.tsv 
+        sub-064/ses-stand/eeg/sub-064_ses-stand_task-*walking*_eeg.eeg
+        sub-064/ses-stand/beh/sub-064_ses-stand_task-*walking*_motion.tsv
+
+        sub-066/ses-walk/eeg/sub-066_ses-walk_task-*walking*_eeg.eeg
+        sub-066/ses-walk/beh/sub-066_ses-walk_task-*walking*_motion.tsv
+        sub-066/ses-stand/eeg/sub-066_ses-stand_task-*walking*_eeg.eeg
+        sub-066/ses-stand/beh/sub-066_ses-stand_task-*walking*_motion.tsv
 
 
-But now moving on with a single-subject, single-file case. 
-BIDS has this field called 'task label' that will look like this in the BIDS-formatted file below. 
+The name is taken from the BIDS-specific config field called 'bids_task_label'. This label can differ from the 'session_names' entry, and the 'session_names' entry will not be visible at this step when there is only one session, because *_ses-* entity will be omitted. This is again, detailed later in the document. Note that, the 'bids_task_label' text will not appear again after you convert from BIDS to set. However, when you are converting the data set to BIDS in order to share it, we recommend you make it informative enough for people who do not know the data set. For example, using string "VirtualWalkOnStraightLines" instead of "VNE1" is more desirable. 'bids_task_label' field exists also because, unlike the pipeline, BIDS does not allow usage of certain characters in task labels. For instance, 'VN_E1' is OK to use in the BeMoBIL pipeline but BIDS does not work well with 'task-VN_E1' because '_' will be confused with the '_' that mark the end of the value. 
 
+And then, if you later convert the unisession BIDS data to BeMoBIL compatible .set files, it will look like this (.fdt files omitted for brevity). Note that now there is an additional *merged_EEG.set* file per participant, that has both sessions merged. We are currently not providing the option to merge motion data across sessions, as there is typically a mismatch between the number of motion channels present in the data.
 
-<a href="url"><img src="https://github.com/sjeung/bemobil-pipeline/blob/bemobil_bids/resources/bidstools/unises2.png" width="500" ></a>  
+        2_raw-EEGLAB/
+           vp_64/vp_64_walk_EEG.set  
+           vp_64/vp_64_stand_EEG.set  
+           vp_64/vp_64_walk_MOTION.set  
+           vp_64/vp_64_stand_MOTION.set
+           vp_64/vp_64_merged_EEG.set
 
-
-Now the name is taken from the BIDS-specific config field called 'bids_tasklabel'. This label can differ from the 'filenames' entry, and the 'filenames' entry is not even visible at this step, which can be confusing.  
-Entries in field 'filenames' can be interpreted both as a tasklabel in a unisession case and session labels in a multisession case (for example, when there is one VR and one desktop session per participant, filenames are equivalent to session labels 'VR' and 'Destkop' but the task label is 'NavigationTask'. On the other hand, in a unisession case with only one 'filenames' element, this will be used like a task label). This is again, detailed later in the document. Note that, in a single session case, the value of 'bids_tasklabel' will not appear again within the pipeline. However, when you are converting the data set to BIDS in order to share it, we recommend you make it informative enough for people who do not know the data set. For example, using string "VirtualWalkOnStraightLines" instead of "VNE1" is more desirable. 'bids_tasklabel' field exists also because, unlike the pipeline, BIDS does not allow usage of certain characters in tasklabels. For instance, 'VN_E1' is OK to use in the BeMoBIL pipeline but BIDS does not allow 'task-VN_E1'. 
-
-
-And then, if you later convert the unisession BIDS data to BeMoBIL compatible .set files, it will look like this. 
-
-
-<a href="url"><img src="https://github.com/sjeung/bemobil-pipeline/blob/bemobil_bids/resources/bidstools/unises3.png" width="400" ></a>  
-
+           vp_66/vp_66_walk_EEG.set  
+           vp_66/vp_66_stand_EEG.set  
+           vp_66/vp_66_walk_MOTION.set  
+           vp_66/vp_66_stand_MOTION.set 
+           vp_66/vp_66_merged_EEG.set
 
 To sum up, we recommend you to do the following 
 
-> single-session data set : only the single entry in 'filenames' is important, but also try to find a sensible name for 'bids_tasklabel'  
-> multi-session data set : use multiple 'filenames' to indicate keywords that represent each session and 'bids_tasklabel' as the name of the task common to all sessions
+> single-session data set : only the single entry in 'session_names' is important, but also try to find a sensible name for 'bids_task_label'  
+> multi-session data set : use multiple 'session_names' to indicate keywords that represent each session.  
 
 If you still have questions like "So what about broken recording sessions?" or "How are sessions and runs different and how should that be reflected in my file names?"
 Please do scroll down and check out the bit on multi-session and multi-run handing 
@@ -70,8 +88,8 @@ Please do scroll down and check out the bit on multi-session and multi-run handi
     %--------------------------------------------------------------------------
     bemobil_config.study_folder             = 'M:\8_Conferences\MoBI Workshop\data\';
     bemobil_config.filename_prefix          = 'vp_';
-    bemobil_config.raw_data_folder          = '0_raw-data\';
-    bemobil_config.filenames                = {'walk'}; 
+    bemobil_config.source_data_folder       = '0_surce-data\';
+    bemobil_config.session_names            = {'walk'}; 
     bemobil_config.channel_locations_filename = [];
 
     % keywords for identifying motion streams to process
@@ -79,7 +97,7 @@ Please do scroll down and check out the bit on multi-session and multi-run handi
                                             'PhaseSpace_Rigid4','PhaseSpace_Rigid5', 'PhaseSpace_Rigid6', ...
                                             'PhaseSpace_Rigid7','PhaseSpace_Rigid8', 'PhaseSpace_Rigid9'};
 
-    bemobil_config.bids_eegkeyword          = 'BrainVision';                 
+    bemobil_config.bids_eeg_keyword          = 'BrainVision';                 
 
     % custom function names - customization recommended for data sets that have
     %                         an 'unconventional' naming scheme for motion channels
