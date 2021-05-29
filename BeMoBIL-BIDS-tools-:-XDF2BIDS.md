@@ -12,9 +12,8 @@ The list of functions used for XDF to BIDS conversion are as follows :
 
 Dependencies
 
-- **FieldTrip**     
-currently data2bids and xdf2fieldtrip versions used here are not in the standard release. 
-(now they are [here]( https://github.com/sjeung/fieldtrip/tree/motion2bids))
+- **[FieldTrip](https://github.com/fieldtrip/fieldtrip)**     
+data2bids version higher than 20210413 is required. 
 
 - **natsortorder**  
 a tool to aid in sorting files according to the natural order 
