@@ -363,4 +363,4 @@ If you have both motion AND physio data,  **bemobil_config.other_data_types = {'
                                       
     % physio data 
     bemobil_config.physio_streams           = {'ForcePlateData'};
-    bemobil_config.bids_rb_in_sessions      = [1,1; 1,1; 1,1; 1,1]; sessions   
+    bemobil_config.bids_rb_in_sessions      = [1; 1; 1; 1]; sessions   
