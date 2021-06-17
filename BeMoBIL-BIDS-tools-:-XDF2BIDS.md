@@ -339,6 +339,28 @@ It is also possible to use numerical indices of the streams. However, this seems
 - automatic 
 If you do NOT specify any stream, it will automatically assume that the stream of the highest sampling rate is eeg and will also try to import all other streams to be put in a single file. This might be fine if you only have EEG data in your .xdf file but complicates things downstream when you have more modalities. 
 
-## For other modalities than EEG and motion and other things still missing
+## For importing EEG only
+If your data only contains EEG streams, simply set **bemobil_config.other_data_types = {}**. If this field is not created, the scripts automatically assume that your data contains EEG + Motion. 
 
-There is a plan to also support some other modalities that are often used in MoBI research. 
+## For other modalities than EEG and motion 
+
+One can import them as type "generic physiological data (PHYSIO)". The is done by setting **bemobil_config.other_data_types = {'physio'}**. This can be used to import any continuous recordings. The metadata is minimal and the channel names will be saved in the resulting **_physio.json** file in field "Columns". Because it can deal with generic data types, it doesn't do any type-specific processing and relies heavily on channel labels in .xdf file. 
+
+If you have both motion AND physio data,  **bemobil_config.other_data_types = {'physio', 'motion'}** is possible. Below is an example of conversion config for .xdf containing both motion and physio. Analogous to motion data, one can specify the stream keywords from the .xdf to indicate which streams are to be imported as physio (bemobil_config.physio_streams) and which streams are included in which sessions.  
+
+
+    % example of data containing both motion and physio (force plate) data. There were 4 experimental sessions. 
+    bemobil_config.other_data_types         = {'motion', 'physio'}; 
+
+    % these streams should be processed as rigid body streams containing 3 dof position and 3 dof orientation data (e.g. derivatives and filters applied)
+    bemobil_config.rigidbody_streams        = {'TrackerBlue','TrackerYellow', 'TrackerRed', ...
+                                            'TrackerWhite','TrackerGreen'};
+    bemobil_config.rigidbody_names          =  {'RightFoot', 'Hip', 'RightHand', ...
+                                            'LeftHand', 'LeftFoot'}; 
+    bemobil_config.rigidbody_anat           = {'right forefoot', 'hip', 'right back of the hand', ...
+                                            'left back of the hand', 'left forefood'};                          
+    bemobil_config.bids_rb_in_sessions      = [1,1,1,1,1; 1,1,1,1,1; 1,1,1,1,1; 0,0,0,0,0]; sessions                                        
+                                      
+    % physio data 
+    bemobil_config.physio_streams           = {'ForcePlateData'};
+    bemobil_config.bids_rb_in_sessions      = [1,1; 1,1; 1,1; 1,1]; sessions   
