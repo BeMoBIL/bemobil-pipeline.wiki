@@ -4,9 +4,14 @@ In parallel, the pipeline performs preprocessing of motion data that is synchron
 
 Apart from the preprocessing and spatial filtering pipeline, there is also a functionality to improve the group level analysis for sources (ICs) by using a repeated clustering approach that optimizes the clustering for a given region of interest.
 
+If you have any comments, questions, or suggestions, please open issues here on git, join our [discord server](https://discord.gg/xJMru7XVXY), or write an email to marius.s.klug@gmail.com! 
+
+***
+
 A guide to setting up the necessary tools and dependencies for the pipeline can be found [here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/Requirements-for-BeMoBIL-Pipeline). Once all this is set, download or clone this repository and drop it in the plugin folder of your EEGLAB. 
 
-If you have any comments, questions, or suggestions, please open issues here on git, join our [discord server](https://discord.gg/xJMru7XVXY), or write an email to marius.s.klug@gmail.com! 
+
+***
 
 Following is an example of the BeMoBIL pipeline output :   
 
