@@ -2,4 +2,9 @@ The [BIDS](https://bids.neuroimaging.io/) tools introduced here are intended to 
 
 Note that, although the EEG part is meant to pass the BIDS validator already, the motion part is not included in the current BIDS version and will change along with the specs for motion data ([BEP029](https://bids.neuroimaging.io/get_involved.html#extending-the-bids-specification)). 
 
+The BeMoBIL BIDS tools consist of two levels:
+
+1. [bemobil_xdf2bids](https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-XDF2BIDS) to convert raw .xdf files (as created by lab streaming layer) into BIDS format
+2. [bemobil_bids2set](https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-BIDS2SET) to convert BIDS-formatted data to synchronized EEGLAB file formats
+
 Community feedback is highly appreciated. If you have complaints, questions or suggestions regarding specifically the xdf2bids conversion or bids2set importing, please drop an email to seinjeung@gmail.com. 
