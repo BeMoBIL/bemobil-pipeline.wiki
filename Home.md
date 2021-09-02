@@ -34,4 +34,4 @@ The two scripts `example_bemobil_process_all_EEG_data.m` and `example_bemobil_pr
 
 This script contains the metadata struct that one can enter as input to `bemobil_xdf2bids.m`. If you already have your data in BIDS or do not need to add metadata during xdf to bids conversion, you may skip this step by commenting out corresponding lines in `example_bemobil_process_all_EEG_data.m` which contains codes that import data. Specific instruction is given as comments. If you already have your data in BIDS, you can as well skip this part.  
 
-If you have any comments, questions, or suggestions, please open issues or write an email to marius.s.klug@gmail.com!
+If you have any comments, questions, or suggestions, please open issues here on git, join our [discord server](https://discord.gg/xJMru7XVXY), or write an email to marius.s.klug@gmail.com!
