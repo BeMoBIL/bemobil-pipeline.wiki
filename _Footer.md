@@ -1,1 +1,1 @@
-If you have any comments, questions, or suggestions, please open issues here on git, join our [discord server](https://discord.gg/xJMru7XVXY), or write an email to marius.s.klug@gmail.com!
+If you have any comments, questions, or suggestions, please [open issues here on git](https://github.com/BeMoBIL/bemobil-pipeline/issues), join our [discord server](https://discord.gg/xJMru7XVXY), or write an email to marius.s.klug@gmail.com!
