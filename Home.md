@@ -33,7 +33,7 @@ For getting started, we recommend you to have a look at the following three scri
     example_bids_metadata.m
 
 
-The two scripts `example_bemobil_process_all_EEG_data.m` and `example_bemobil_process_all_motion_data.m` will both load `example_bemobil_config.m`. So the configuration file serves as the summary of settings used throughout the pipeline. Comments within the file explain the parameters.
+The two scripts `example_bemobil_process_all_EEG_data.m` and `example_bemobil_process_all_motion_data.m` will both load `example_bemobil_config.m`. So the configuration file serves as the summary of settings used throughout the pipeline. Comments within the file explain the parameters. These scripts are the only scripts that need to be run. They contain all steps from the raw to the processed and cleaned data and allow batch processing of all subjects.
 
 The `example_bids_metadata.m` script contains the metadata struct that one can enter as input to `bemobil_xdf2bids.m`. If you already have your data in BIDS or do not need to add metadata during xdf to bids conversion, you may skip this step by commenting out corresponding lines in `example_bemobil_process_all_EEG_data.m` which contains codes that import data. Specific instruction is given as comments. If you already have your data in BIDS, you can as well skip this part.  
 
