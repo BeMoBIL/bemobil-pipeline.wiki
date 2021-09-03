@@ -37,7 +37,7 @@ Following is an example of the BeMoBIL pipeline output :
 
 
 
-When the source data is in .xdf format, you can use [bemobil_xdf2bids](https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-XDF2BIDS) to first convert it to BIDS. Otherwise, we encourage you to first have it ready in BIDS using tools provided by [FieldTrip](https://github.com/fieldtrip) or [EEGLAB](https://github.com/sccn/bids-matlab-tools).   
+When the source data is in .xdf format, you can use [bemobil_xdf2bids](https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-XDF2BIDS) to first convert it to BIDS. Otherwise, we encourage you to first have it ready in BIDS using tools provided by [FieldTrip](https://github.com/fieldtrip) or [EEGLAB](https://github.com/sccn/bids-matlab-tools). If the data is provided only in EEGLAB `.set` format this should be stored in `2_raw-EEGLAB` and these data can be used right away.
 
 For getting started, we recommend you to have a look at the following three scripts in the root directory of the pipeline. 
 
