@@ -39,7 +39,7 @@ The `example_bids_metadata.m` script contains the metadata struct that one can e
 
 Here is an example of the final BeMoBIL pipeline output :   
 
-![folder structure of the pipeline output](https://raw.githubusercontent.com/BeMoBIL/bemobil-pipeline/dev/wiki_images/mainwiki/output-folders.png)
+![folder structure of the pipeline output](https://raw.githubusercontent.com/BeMoBIL/bemobil-pipeline/master/wiki_images/mainwiki/output-folders.png)
 
 ## Data import
 
