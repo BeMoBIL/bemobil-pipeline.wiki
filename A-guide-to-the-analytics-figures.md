@@ -88,6 +88,6 @@ Since the dipoles are plotted in 3D it is recommended to also check the `.fig` f
 
 As the last plot, in `vp_66_cleaned.png` the final cleaned data are visualized again in the six data sections to allow the full comparison with the raw data.
 
-Taken together, these plots allow the full examination of all relevant intermediate steps as well as the final result of the pipeline.
-
 ![final cleaned data](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/single_subject_final/vp_66_cleaned.png)
+
+Taken together, these plots allow the full examination of all relevant intermediate steps as well as the final result of the pipeline.
