@@ -1,6 +1,8 @@
-Throughout the pipeline, figures are being created to enable quick checks if the processing worked as anticipated. They are located within the data folder of each participant and level. They contain the participant prefix and number in the beginning. 
+Throughout the pipeline, figures are being created to enable quick checks if the processing worked as anticipated. They are located within the data folder of each participant and level. They contain the participant prefix and number in the beginning, and all plots are created both as `.png` and as `.fig` files (to be opened in MATLAB). 
 
 ## EEG Preprocessing
+
+All plots to check the EEG preprocessing are stored in the respective folder (`3_EEG_preprocessing` by default).
 
 ### Raw data
 
@@ -49,12 +51,43 @@ Hence, these plots should always be inspected to determine if the cleaning was s
 
 We use the `clean_rawdata` EEGLAB plugin to detect bad channels. However, as this plugin uses a random initiation it does not always find the same channels. This only happens after a restart of MATLAB, of when the cache is cleared (which happens within the BeMoBIL pipeline). Finally only channels that are flagged as bad more than X% (adjustable in the config file) are taken as bad. To make this process transparent it is plotted in `vp_66_interpolated_channels.png`. Here the first plot shows the bad channels of each iteration in the first plot, then their ratio and the final detected bad channels. The order of the channels is the same as in the figures of the data itself.
 
-![bad channel detection](https://raw.githubusercontent.com/BeMoBIL/bemobil-pipeline/master/wiki_images/analytics_plots/EEG-preprocessing/vp_66_bad_channels_detection.png)
+![bad channel detection](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/EEG-preprocessing/vp_66_bad_channels_detection.png)
 
 Subsequently, the final bad channels are visualized in `vp_66_bad_channels.png`, which contains the same data sections as the raw data plot. In case a reference channel was entered in the config, this reference channel will be visible as an added channel at the bottom (which was done in this example), but this is added channel will be discarded and only created newly after the interpolation.
 
-![bad channels](https://raw.githubusercontent.com/BeMoBIL/bemobil-pipeline/master/wiki_images/analytics_plots/EEG-preprocessing/vp_66_bad_channels.png)
+![bad channels](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/EEG-preprocessing/vp_66_bad_channels.png)
 
-Lastly, these channels will be removed and interpolated, and the data will be finally average referenced. In case a reference channel was entered in the config, this reference channel will now be added back into the data automatically at the bottom (which was done in this example) and be available for analysis.
+Lastly, these channels will be removed and interpolated, and the data will be finally average referenced and visualized in `vp_66_interpolated_channels.png`. Again, in case a reference channel was entered in the config, this reference channel will now be added back into the data automatically at the bottom (which was done in this example) and be available for analysis.
 
-![interpolated channels](https://raw.githubusercontent.com/BeMoBIL/bemobil-pipeline/master/wiki_images/analytics_plots/EEG-preprocessing/vp_66_interpolated_channels.png)
+![interpolated channels](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/EEG-preprocessing/vp_66_interpolated_channels.png)
+
+## AMICA
+
+All plots to check the AMICA processing are stored in the respective folder (`4_spatial-filters\4-1_AMICA` by default). 
+
+To allow the direct check of the ICA result topographies, all ICs are plotted in `vp_66_all_ICs.png`.
+
+![all ICs](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/AMICA/vp_66_all_ICs.png)
+
+Additionally, we plot the samples that were automatically rejected by AMICA in `vp_66_AMICA_autoreject.png`. We do not use another time-domain cleaning of artifacts as in our experience AMICA knows best what fits and what does not. This comes with the drawback of sometimes single samples being removed, which makes the plot look more red than it should (as the red removed samples are plotted last). Be sure to check the % value at the top. This should be in the range of 2-10%, depending on the signal quality of your data. If you want to check samples in detail, you can also open the `.fig` file in MATLAB. Only the first 10th of the channels is plotted here since the figure otherwise becomes too large. Note in this example that the first part of the data was more noisy than the second part, as the data contains merged datasets from mobile and stationary conditions.
+
+![amica autoreject](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/AMICA/vp_66_AMICA_autoreject.png)
+
+## Final single-subject data
+
+In the final single-subject folder (`5_single-subject-EEG-analysis`) are plots about the final cleaned file. Note that all these deal with automatic ICA cleaning using ICLabel. The final data without ICLabel cleaning is stored in `vp_66_preprocessed_and_ICA.set` but identical to the plot of the interpolated channels of the EEG preprocessing. The dataset only contains additional info of ICA and is otherwise unchanged.
+
+The `vp_76_cleaned_with_ICA.set` data, however, has all artifact ICs, as classified by ICLabel with the parameters of the config, removed (by default, only brain ICs are kept). To allow a check of this process, the remaining brain IC topographies are plotted in `vp_66_cleaned_with_ICA_ICs_kept.png` and their equivalent dipoles are plotted in `vp_66_cleaned_with_ICA_brain_dipoles.png`.
+
+Note that this is a *very important* part to check because ICLabel is the weakest link in the chain of automatic MoBI data processing. It is the best tool we have, but the results are not always perfect, as can be seen in IC 49 of this participant (clearly a bad channel, misclassified as brain).
+
+![ICs kept](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/single_subject_final/vp_66_cleaned_with_ICA_ICs_kept.png)
+![brain dipoles](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/single_subject_final/vp_66_cleaned_with_ICA_brain_dipoles.png)
+
+Since the dipoles are plotted in 3D it is recommended to also check the `.fig` file in MATLAB to move the view around.
+
+As the last plot, in `vp_66_cleaned.png` the final cleaned data are visualized again in the six data sections to allow the full comparison with the raw data.
+
+Taken together, these plots allow the full examination of all relevant intermediate steps as well as the final result of the pipeline.
+
+![final cleaned data](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/single_subject_final/vp_66_cleaned.png)
