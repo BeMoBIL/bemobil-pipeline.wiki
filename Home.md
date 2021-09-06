@@ -25,7 +25,7 @@ A guide to setting up the necessary tools and dependencies for the pipeline can 
 
 ## Overview
 
-For getting started, we recommend you to have a look at the following three scripts in the root directory of the pipeline. 
+For getting started, we recommend you to have a look at the following scripts in the root directory of the pipeline. 
 
     example_bemobil_process_all_EEG_data.m
     example_bemobil_process_all_motion_data.m
