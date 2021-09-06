@@ -67,7 +67,7 @@ This can be looped over all subjects (see `example_bemobil_process_all_EEG_data.
 
 ## Motion processing
 
-Entry coming soon. Code is working.
+Entry coming soon.
 
 ## Post-processing checks
 
