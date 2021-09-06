@@ -47,14 +47,23 @@ Importing data is either done by just loading an EEGLAB `.set` file if the data 
 
 The BeMoBIL BIDS tools consist of two levels:
 
-1. [bemobil_xdf2bids](https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-XDF2BIDS) to convert raw .xdf files (as created by lab streaming layer) into BIDS format
-2. [bemobil_bids2set](https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-BIDS2SET) to convert BIDS-formatted data to synchronized EEGLAB file formats
+1. bemobil_xdf2bids to convert raw .xdf files (as created by lab streaming layer) into BIDS format
+2. bemobil_bids2set to convert BIDS-formatted data to synchronized EEGLAB file formats
 
 Depending on the data it can also be loaded in BIDS using [FieldTrip](https://github.com/fieldtrip) or [EEGLAB](https://github.com/sccn/bids-matlab-tools). 
 
 If the data is provided in EEGLAB `.set` format this should be stored in `2_raw-EEGLAB` and these data sets can be used right away.
 
 ## EEG processing
+
+After the data is imported into EEGLAB, it can be processed fully automatically. The steps, reasoning, and parameters are described [here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/EEG-processing).
+
+The processing consists of two main parts:
+
+1. Preprocessing, containing line noise removal, bad channel detection and interpolation, and average referencing
+2. AMICA processing, containing high-pass filtering, AMICA, dipole fitting, and labeling of ICs
+
+This can be looped over all subjects (see `example_bemobil_process_all_EEG_data.m` for an example). During or after the processing, it is important to check the analytics plots as described in [this guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/A-guide-to-the-analytics-figures).
 
 ## Motion processing
 
