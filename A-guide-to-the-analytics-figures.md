@@ -1,4 +1,4 @@
-Throughout the pipeline, figures are being created to enable quick checks if the processing worked as anticipated. They are located within the data folder of each participant and level. They contain the participant prefix and number in the beginning, and all plots are created both as `.png` and as `.fig` files (to be opened in MATLAB). 
+Throughout the pipeline, figures are created to enable quick checks if the processing worked as anticipated. They are located within the data folder of each participant and level. They contain the participant prefix and number in the beginning (in the following examples, these are `'vp_'` and `66`, respectively), and all plots are created both as `.png` and as `.fig` files (to be opened in MATLAB). 
 
 ## EEG Preprocessing
 
@@ -16,8 +16,8 @@ These six sections will be used to plot the different cleaning steps to enable d
 
 [Zapline-Plus](https://github.com/MariusKlug/zapline-plus) automatically detects and removes spectral noise artifacts. This means not only 50 Hz line noise but also other noise that can arise from devices in the lab. Analytics plots are saved for every noise frequency. The figures contain the frequency in their name, e.g. `vp_66_basic_prepared.set_zapline_28_2402.png` is the plot for the detected noise frequency of 28.2402 Hz and `vp_66_basic_prepared.set_zapline_49_984.png` the one for 49.984 Hz. 
 
-![zapline 50hz](https://raw.githubusercontent.com/BeMoBIL/bemobil-pipeline/master/wiki_images/analytics_plots/EEG-preprocessing/vp_66_basic_prepared.set_zapline_28_2402.png)
-![zapline 50hz](https://raw.githubusercontent.com/BeMoBIL/bemobil-pipeline/master/wiki_images/analytics_plots/EEG-preprocessing/vp_66_basic_prepared.set_zapline_49_984.png)
+![zapline 28hz](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/EEG-preprocessing/vp_66_basic_prepared_zapline_28_2402.png)
+![zapline 50hz](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/EEG-preprocessing/vp_66_basic_prepared_zapline_49_984.png)
 
 These plots contain all information that is necessary to determine the success of the cleaning in a colorblind-friendly color scheme.
 The top row of the figure contains visualizations of the cleaning process, the bottom row contains the final spectra and analytics information.
@@ -49,33 +49,33 @@ Hence, these plots should always be inspected to determine if the cleaning was s
 
 ### Bad channel detection and interpolation
 
-We use the `clean_rawdata` EEGLAB plugin to detect bad channels. However, as this plugin uses a random initiation it does not always find the same channels. This only happens after a restart of MATLAB, of when the cache is cleared (which happens within the BeMoBIL pipeline). Finally only channels that are flagged as bad more than X% (adjustable in the config file) are taken as bad. To make this process transparent it is plotted in `vp_66_interpolated_channels.png`. Here the first plot shows the bad channels of each iteration in the first plot, then their ratio and the final detected bad channels. The order of the channels is the same as in the figures of the data itself.
+We use the `clean_rawdata` EEGLAB plugin to detect bad channels. However, as this plugin uses a random initialization it does not always find the same channels. This only happens after a restart of MATLAB, of when the cache is cleared (which happens within the BeMoBIL pipeline). Finally only channels that are flagged as bad more than a given proportion (adjustable in the config file) are taken as bad. To make this process transparent it is plotted in `vp_66_interpolated_channels.png`. Here the bad channels of each iteration are shown in the first plot, then their ratio and the final detected bad channels. The order of the channels is the same as in the figures of the data itself. In case a reference channel was entered in the config, this reference channel will be visible as an added channel at the bottom (which was done in this example), but this added channel will be discarded and only created newly after the interpolation.
 
 ![bad channel detection](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/EEG-preprocessing/vp_66_bad_channels_detection.png)
 
-Subsequently, the final bad channels are visualized in `vp_66_bad_channels.png`, which contains the same data sections as the raw data plot. In case a reference channel was entered in the config, this reference channel will be visible as an added channel at the bottom (which was done in this example), but this is added channel will be discarded and only created newly after the interpolation.
+Subsequently, the final bad channels are visualized in `vp_66_bad_channels.png`, which contains the same data sections as the raw data plot. In case a reference channel was entered in the config, this reference channel will be visible as an added channel at the bottom (which was done in this example), but this added channel will be discarded and only created newly after the interpolation.
 
 ![bad channels](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/EEG-preprocessing/vp_66_bad_channels.png)
 
-Lastly, these channels will be removed and interpolated, and the data will be finally average referenced and visualized in `vp_66_interpolated_channels.png`. Again, in case a reference channel was entered in the config, this reference channel will now be added back into the data automatically at the bottom (which was done in this example) and be available for analysis.
+Lastly, these channels will be removed and interpolated, and the data will be finally average referenced and visualized in `vp_66_interpolated_channels.png`. Again, in case a reference channel was entered in the config, this reference channel will now be visible at the bottom (which was done in this example). This is the channel that will be available for analysis. Other than the use of ICA this data is fully preprocessed.
 
 ![interpolated channels](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/EEG-preprocessing/vp_66_interpolated_channels.png)
 
 ## AMICA
 
-All plots to check the AMICA processing are stored in the respective folder (`4_spatial-filters\4-1_AMICA` by default). 
+All plots to check the adaptive mixture independent component analysis (AMICA) processing are stored in the respective folder (`4_spatial-filters\4-1_AMICA` by default). 
 
 To allow the direct check of the ICA result topographies, all ICs are plotted in `vp_66_all_ICs.png`.
 
 ![all ICs](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/AMICA/vp_66_all_ICs.png)
 
-Additionally, we plot the samples that were automatically rejected by AMICA in `vp_66_AMICA_autoreject.png`. We do not use another time-domain cleaning of artifacts as in our experience AMICA knows best what fits and what does not. This comes with the drawback of sometimes single samples being removed, which makes the plot look more red than it should (as the red removed samples are plotted last). Be sure to check the % value at the top. This should be in the range of 2-10%, depending on the signal quality of your data. If you want to check samples in detail, you can also open the `.fig` file in MATLAB. Only the first 10th of the channels is plotted here since the figure otherwise becomes too large. Note in this example that the first part of the data was more noisy than the second part, as the data contains merged datasets from mobile and stationary conditions.
+Additionally, we plot the samples that were automatically rejected by AMICA in `vp_66_AMICA_autoreject.png`. We do not use another time-domain cleaning of artifacts as in our experience AMICA knows best what fits and what does not. This comes with the drawback of small numbers of consecutive samples being removed, which makes the plot look more red than it should (as the red removed samples are plotted last and are always at least one pixel wide). Be sure to check the % value at the top. This should be in the range of 2-10%, depending on the signal quality of your data. If you want to check samples in detail, you can also open the `.fig` file in MATLAB. Only the first 10th of the channels is plotted here since the figure otherwise becomes too large. Note in this example that the first part of the data was more noisy than the second part, as the data contains merged datasets from mobile and stationary conditions.
 
 ![amica autoreject](https://github.com/BeMoBIL/bemobil-pipeline/blob/master/wiki_images/analytics_plots/AMICA/vp_66_AMICA_autoreject.png)
 
 ## Final single-subject data
 
-In the final single-subject folder (`5_single-subject-EEG-analysis`) are plots about the final cleaned file. Note that all these deal with automatic ICA cleaning using ICLabel. The final data without ICLabel cleaning is stored in `vp_66_preprocessed_and_ICA.set` but identical to the plot of the interpolated channels of the EEG preprocessing. The dataset only contains additional info of ICA and is otherwise unchanged.
+In the final single-subject folder (`5_single-subject-EEG-analysis` by default) are plots about the final cleaned file. All these deal with automatic ICA cleaning using ICLabel. The final data without ICLabel cleaning is stored in `vp_66_preprocessed_and_ICA.set` and it is identical to the plot of the interpolated channels of the EEG preprocessing. The dataset only contains additional info of ICA and is otherwise unchanged.
 
 The `vp_76_cleaned_with_ICA.set` data, however, has all artifact ICs, as classified by ICLabel with the parameters of the config, removed (by default, only brain ICs are kept). To allow a check of this process, the remaining brain IC topographies are plotted in `vp_66_cleaned_with_ICA_ICs_kept.png` and their equivalent dipoles are plotted in `vp_66_cleaned_with_ICA_brain_dipoles.png`.
 
