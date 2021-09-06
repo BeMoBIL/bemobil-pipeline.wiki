@@ -4,7 +4,7 @@ If you have any comments, questions, or suggestions, please [open issues here on
 
 # Main features
 
-* Seamless integration of the [lab streaming layer](https://github.com/sccn/labstreaminglayer) `.xdf` data format as well as [BIDS](https://bids.neuroimaging.io/) with the [BeMoBIL BIDS Tools](https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-Tools)
+* Seamless integration of the [lab streaming layer](https://github.com/sccn/labstreaminglayer) `.xdf` data format as well as [BIDS](https://bids.neuroimaging.io/) import.
 
 * A robust preprocessing protocol including automatic noise removal, robust bad channel detection and interpolation, and full rank average referencing.
 
@@ -43,7 +43,16 @@ Here is an example of the final BeMoBIL pipeline output :
 
 ## Data import
 
-When the source data is in .xdf format, you can use [bemobil_xdf2bids](https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-XDF2BIDS) to first convert it to BIDS. Otherwise, we encourage you to first have it ready in BIDS using tools provided by [FieldTrip](https://github.com/fieldtrip) or [EEGLAB](https://github.com/sccn/bids-matlab-tools). If the data is provided only in EEGLAB `.set` format this should be stored in `2_raw-EEGLAB` and these data can be used right away.
+Importing data is either done by just loading an EEGLAB `.set` file if the data is already present in this format, or by using the [BeMoBIL BIDS Tools](https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-Tools) if the source data is in .xdf format.
+
+The BeMoBIL BIDS tools consist of two levels:
+
+1. [bemobil_xdf2bids](https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-XDF2BIDS) to convert raw .xdf files (as created by lab streaming layer) into BIDS format
+2. [bemobil_bids2set](https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-tools-:-BIDS2SET) to convert BIDS-formatted data to synchronized EEGLAB file formats
+
+Depending on the data it can also be loaded in BIDS using [FieldTrip](https://github.com/fieldtrip) or [EEGLAB](https://github.com/sccn/bids-matlab-tools). 
+
+If the data is provided in EEGLAB `.set` format this should be stored in `2_raw-EEGLAB` and these data sets can be used right away.
 
 ## EEG processing
 
@@ -51,6 +60,6 @@ When the source data is in .xdf format, you can use [bemobil_xdf2bids](https://g
 
 ## Post-processing checks
 
-No algorithm is perfect. While we strive to create a pipeline that runs fully automatic once it is set up we cannot guarantee the quality of the results. Hence, the pipeline includes figures for many steps that allow checking the entire process and see whether things look as they should. These are located within the folders of each participant in each level. In [this guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/A-guide-to-the-analytics-figures) we explain the figures and their interpretation in detail.
+No algorithm is perfect. While we strive to create a pipeline that runs fully automatic once it is set up, we cannot guarantee the quality of the results. Hence, the pipeline includes figures for many steps that allow checking the entire process and see whether things look as they should. These are located within the folders of each participant in each level. In [this guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/A-guide-to-the-analytics-figures) we explain the figures and their interpretation in detail.
 
 
