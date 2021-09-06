@@ -15,3 +15,31 @@ As a first step, some basics are being prepared in the `bemobil_process_EEG_basi
 9. The channel types are declared to be either EEG (default), EOG (as provided in `bemobil_config.eog_channels`, will be ignored in bad channel detection and re-referencing), REF (if entered above).
 
 The data set will now be saved with the name provided in `bemobil_config.basic_prepared_filename`.
+
+## Bad channel detection
+
+After the basics are done, bad channels are detected in the `bemobil_detect_bad_channels` function. The data is first re-referenced to the average using the `bemobil_avref` function in order to have an approximation of the final data. This average reference at this step will not be used later on, the function is only used to detect the bad channels.
+
+It then repeatedly uses the `clean_artifacts` function of the `clean_raw_data` EEGLAB plugin, as specified by `bemobil_config.chan_detect_num_iter`. The original `clean_artifacts` function uses a random sample consensus (RANSAC) algorithm and stores the random sampling in a hidden microcache. When restarting the function it will thus appear as if the output is consistent, but after a restart of MATLAB, or clearing the microcache, the detected channels might differ. To allow consistent and reproducible detection, the process is repeated several times (recommended >10) and the cache is cleared after each run. Only channels that were flagged as "bad" more than a given proportion (specified in `bemobil_config.chan_detected_fraction_threshold`) are then removed.
+
+Within the `clean_artifacts` function, the data is split into short windows and robust interpolations of each channel are computed. Four parameters can be adjusted:
+
++ `bemobil_config.chancorr_crit` is the main parameter. This is a correlation threshold. If a channel is correlated at less than this value to its own robust estimate (based on other channels), it is considered abnormal in the given time window. Recommended are values of 0.75 (rather lax) to 0.85 (rather strict).
++ `bemobil_config.chan_max_broken_time` sets the maximum proportion of time windows a given channel may be flagged as bad before it is detected as bad in the final output. Recommended are values from 0.2 (20% of the time max, strict) to 0.5 (50% of the time, lax)
++ `bemobil_config.flatline_crit` uses a criterion of detecting channels that are flat. This is recommended to be set to `'off'` since a) flat channels will not correlate with their interpolation anyways, and b) sometimes, especially in MoBI, data may be lost, but this does not mean the complete channel should be discarded.
++ `bemobil_config.line_noise_crit` rejects channels that have increased noise. However, line noise should be removed by Zapline-plus, and this criterion may falsely reject also channels that are closer to muscles (like a neck band), hence it is recommended to be kept `'off'`, too.
+
+After the channels were detected and the final bad channels are determined, channels that were declared as 'EOG' before are discarded from this list. This is done because EOG channels are often not highly correlated with their neighboring channels even if they contain perfectly fine data. The drawback of this approach is that EOG channels cannot be rejected and interpolated, even if they are in fact bad, but as they are ignored in the re-referencing step this should not be too problematic.
+
+## Interpolation and re-referencing
+
+Subsequently, the bad channels are interpolated using spherical interpolation in EEGLAB. When this is done, the rank of the data matrix is reduced by the number of interpolated channels, which is important for AMICA later on, so this information is stored in `EEG.etc`.
+
+As a final step, the data is re-reference to the average. Channels that were declared as EOG channels are ignored here since they might skew the data. Then, there are two options:
+
+1. The reference channel was declared previously, which means it was added with zero-entries. In this case it will now be filled and be available for analysis.
+2. No reference was declared. In this case we follow the approach of the `fullrankaveref` EEGLAB plugin: a new dummy channel with zeros is added, the data is re-referenced, then the dummy channel is deleted again.
+
+In both options, the data rank stays the same. 
+
+The final preprocessed data set is then saved with the filename provided in `bemobil_config.preprocessed_filename`.
