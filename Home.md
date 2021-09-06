@@ -67,6 +67,8 @@ This can be looped over all subjects (see `example_bemobil_process_all_EEG_data.
 
 ## Motion processing
 
+Entry coming soon. Code is working.
+
 ## Post-processing checks
 
 No algorithm is perfect. While we strive to create a pipeline that runs fully automatic once it is set up, we cannot guarantee the quality of the results. Hence, the pipeline includes figures for many steps that allow checking the entire process and see whether things look as they should. These are located within the folders of each participant in each level. In [this guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/A-guide-to-the-analytics-figures) we explain the figures and their interpretation in detail.
