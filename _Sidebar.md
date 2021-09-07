@@ -4,6 +4,7 @@
 * [BeMoBIL BIDS tools][bidstools]
     * [xdf2bids][bidstoolsXB]
     * [bids2set][bidstoolsBS]
+* [EEG Processing](https://github.com/BeMoBIL/bemobil-pipeline/wiki/EEG-processing)
 
 [home]: https://github.com/BeMoBIL/bemobil-pipeline/wiki/home
 [req]: https://github.com/BeMoBIL/bemobil-pipeline/wiki/Requirements-for-BeMoBIL-Pipeline 
