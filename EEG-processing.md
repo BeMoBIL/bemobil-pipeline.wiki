@@ -6,4 +6,4 @@ The processing consists of two main parts with one optional previous step:
 1. [Preprocessing](https://github.com/BeMoBIL/bemobil-pipeline/wiki/EEG-Preprocessing), containing line noise removal, bad channel detection and interpolation, and average referencing.
 2. [AMICA processing](https://github.com/BeMoBIL/bemobil-pipeline/wiki/AMICA-processing), containing high-pass filtering, AMICA, dipole fitting, and labeling of ICs.
 
-All processing is automatically documented and parameters are stored in the EEG.etc struct field. Additionally, plots are created to allow checking the data and results. They are explained in [this guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/A-guide-to-the-analytics-figures).
+All processing is automatically documented and parameters are stored in the EEG.etc struct. Additionally, plots are created to allow checking the data and results. They are explained in [this guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/A-guide-to-the-analytics-figures).
