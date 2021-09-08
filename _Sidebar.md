@@ -4,7 +4,7 @@
 * [BeMoBIL BIDS tools][bidstools]
     * [xdf2bids][bidstoolsXB]
     * [bids2set][bidstoolsBS]
-* [EEG Processing](https://github.com/BeMoBIL/bemobil-pipeline/wiki/EEG-processing)
+* [EEG processing](https://github.com/BeMoBIL/bemobil-pipeline/wiki/EEG-processing)
     * [Preprocessing](https://github.com/BeMoBIL/bemobil-pipeline/wiki/EEG-Preprocessing)
     * [AMICA](https://github.com/BeMoBIL/bemobil-pipeline/wiki/AMICA-processing)
 * [Analytics plots](https://github.com/BeMoBIL/bemobil-pipeline/wiki/A-guide-to-the-analytics-figures)
