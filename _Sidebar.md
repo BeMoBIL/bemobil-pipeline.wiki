@@ -1,5 +1,5 @@
 # BeMoBIL pipeline
-* [Introduction][home]
+* [Home][home]
 * [Requirements][req]
 * [BeMoBIL BIDS tools][bidstools]
     * [xdf2bids][bidstoolsXB]
