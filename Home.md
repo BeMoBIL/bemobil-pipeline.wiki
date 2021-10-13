@@ -19,7 +19,7 @@ If you have any comments, questions, or suggestions, please [open issues here on
 
 # Installation and setup
 
-A guide to setting up the necessary tools and dependencies for the pipeline can be found [here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/Requirements-for-BeMoBIL-Pipeline).  
+A guide to setting up the necessary tools and dependencies for the pipeline can be found [here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/Installation-and-Requirements).  
 
 # Using the pipeline
 
