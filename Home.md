@@ -2,6 +2,10 @@ The BeMoBIL Pipeline is an open-source MATLAB toolbox for fully automatic, trans
 
 If you have any comments, questions, or suggestions, please [open issues here on git](https://github.com/BeMoBIL/bemobil-pipeline/issues), join our [discord server](https://discord.gg/xJMru7XVXY), or write an email to marius.s.klug@gmail.com!
 
+# Installation and setup
+
+A guide to setting up the necessary tools and dependencies for the pipeline can be found [here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/Installation-and-Requirements).  
+
 # Main features
 
 * Seamless integration of the [lab streaming layer](https://github.com/sccn/labstreaminglayer) `.xdf` data format as well as [BIDS](https://bids.neuroimaging.io/) import.
@@ -16,10 +20,6 @@ If you have any comments, questions, or suggestions, please [open issues here on
 * Additionally, the pipeline includes preprocessing of motion data that is synchronized to the EEG data at import. This way, users are able to analyze the EEG and motion streams "together", meaning that events extracted from motion data can be copied to the EEG data, for example.  
 
 * A functionality to improve the group level analysis for sources (ICs) by using a repeated clustering approach that optimizes the clustering for a given region of interest.
-
-# Installation and setup
-
-A guide to setting up the necessary tools and dependencies for the pipeline can be found [here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/Installation-and-Requirements).  
 
 # Using the pipeline
 
