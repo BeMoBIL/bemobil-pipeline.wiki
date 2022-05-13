@@ -9,7 +9,4 @@ Dependencies
 
 - SCCN **bids-matlab-tools**     
 
-- **natsortorder**  
-a tool to aid in sorting files according to the natural order 
-Stephen Cobeldick (2021). [Natural-Order Filename Sort](https://www.mathworks.com/matlabcentral/fileexchange/47434-natural-order-filename-sort), MATLAB Central File Exchange. Retrieved March 1, 2021.
  
