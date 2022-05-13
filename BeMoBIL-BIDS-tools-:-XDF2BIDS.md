@@ -1,15 +1,5 @@
 ## To convert .xdf to BIDS...  
 
-The list of functions used for XDF to BIDS conversion are as follows :
-
-- **bemobil_xdf2bids.m**  
-  this is the main function that calls other configuration scripts below   
-- **bemobil_bids_motionconvert.m**  
-  default function for processing the motion data (e.g., quat2eul conversion)
-- **bemobil_bids_parsemarkers.m**  
-  default function for processing the events 
-
-
 Dependencies
 
 - **[FieldTrip](https://github.com/fieldtrip/fieldtrip)**     
@@ -19,9 +9,7 @@ data2bids version higher than 20210413 is required.
 
 ## Naming and organizing your files
 
-Assuming that you have some experience with BeMoBIL pipelne and know how to organize your data so that the standard mobilab import can deal with it, you are good to go. Otherwise, it is worth taking time to look into how file names are broken down to different components before BIDS conversion and after.
-
-First, name your source data to look something like this (in this case, there are two sessions per participant. One where they walk, one where they stand) :   
+First, suppose your source data looks something like this (in this case, there are two sessions per participant. One where they walk, one where they stand) :   
 
     0_source-data/
          vp_64/vp_64_walk.xdf  
@@ -29,10 +17,6 @@ First, name your source data to look something like this (in this case, there ar
 
          vp_66/vp_66_walk.xdf  
          vp_66/vp_66_stand.xdf  
-
-The components come from bemobil config fields 'filename_prefix' (**vp_**) and 'session_names' (**walk**, **stand**).  
-The schematic formula of expected file name is [**vp_** + num2str(numericalID) + _ + **walk** + .xdf].  
-Note that the entry for 'session_names' is a cell that contains the session name strings. When there is only one session, this will be just a 1x1 cell with one string element (e.g., bemobil_config.session_names = {'walk'}). For multi-run cases, please scroll down this page and read the corresponding subsection. This deals with what to do when one continuous recording has been broken down into multiple files. 
 
 Below is what the files look like after conversion. Now the EEG and motion data that was in a single .xdf file are separated into different files in their own BIDS formats (metadata files omitted in this example). 
 BIDS has this field called 'bids_task_label' that will look like this ('task-**walking**') for BIDS-formatted files after conversion.
@@ -48,32 +32,6 @@ BIDS has this field called 'bids_task_label' that will look like this ('task-**w
         sub-066/ses-stand/eeg/sub-066_ses-stand_task-walking_eeg.eeg
         sub-066/ses-stand/beh/sub-066_ses-stand_task-walking_motion.tsv
 
-
-The name is taken from the BIDS-specific config field called 'bids_task_label'. This label can differ from the 'session_names' entry, and the 'session_names' entry will not be visible at this step when there is only one session, because **_ses-** entity will be omitted. This is again, detailed later in the document. Note that, the 'bids_task_label' text will not appear again after you convert from BIDS to set. However, when you are converting the data set to BIDS in order to share it, we recommend you make it informative enough for people who do not know the data set. For example, using string "VirtualWalkOnStraightLines" instead of "VNE1" is more desirable. 'bids_task_label' field exists also because, unlike the pipeline, BIDS does not allow usage of certain characters in task labels. For instance, 'VN_E1' is OK to use in the BeMoBIL pipeline but BIDS does not work well with 'task-VN_E1' because "_" will be confused with the "_" that mark the end of the value. 
-
-And then, if you later convert the unisession BIDS data to BeMoBIL compatible .set files, it will look like this (.fdt files omitted for brevity). Note that now there is an additional **merged_EEG.set** file per participant, that has both sessions merged. We are currently not providing the option to merge motion data across sessions, as there is typically a mismatch between the number of motion channels present in the data.
-
-        2_raw-EEGLAB/
-           vp_64/vp_64_walk_EEG.set  
-           vp_64/vp_64_stand_EEG.set  
-           vp_64/vp_64_walk_MOTION.set  
-           vp_64/vp_64_stand_MOTION.set
-           vp_64/vp_64_merged_EEG.set
-
-           vp_66/vp_66_walk_EEG.set  
-           vp_66/vp_66_stand_EEG.set  
-           vp_66/vp_66_walk_MOTION.set  
-           vp_66/vp_66_stand_MOTION.set 
-           vp_66/vp_66_merged_EEG.set
-
-To sum up, we recommend you to do the following 
-
-> single-session data set : only the single entry in 'session_names' is important, but also try to find a sensible name for 'bids_task_label'  
-> multi-session data set : use multiple 'session_names' to indicate keywords that represent each session.  
-
-If you still have questions like "So what about broken recording sessions?" or "How are sessions and runs different and how should that be reflected in my file names?"
-Please do scroll down and check out the bit on multi-session and multi-run handing 
-
 ***
 
 ## Usage 1. "Express", or "import-only"
@@ -81,8 +39,6 @@ Please do scroll down and check out the bit on multi-session and multi-run handi
     % configuration 
     %--------------------------------------------------------------------------
     %--------------------------------------------------------------------------
-    bemobil_config.study_folder             = 'M:\8_Conferences\MoBI Workshop\data\';
-    bemobil_config.filename_prefix          = 'vp_';
     bemobil_config.source_data_folder       = '0_surce-data\';
     bemobil_config.session_names            = {'walk'}; 
     bemobil_config.channel_locations_filename = [];
@@ -93,15 +49,6 @@ Please do scroll down and check out the bit on multi-session and multi-run handi
                                             'PhaseSpace_Rigid7','PhaseSpace_Rigid8', 'PhaseSpace_Rigid9'};
 
     bemobil_config.bids_eeg_keyword          = 'BrainVision';                 
-
-    % custom function names - customization recommended for data sets that have
-    %                         an 'unconventional' naming scheme for motion channels
-    bemobil_config.bids_motionconvert_custom    = 'bids_motionconvert_mobiworkshop';
-    bemobil_config.bids_parsemarkers_custom     = 'bids_parsemarkers_mobiworkshop';
-
-    % numerical IDs 
-    %--------------------------------------------------------------------------
-    numericalIDs                            = [64,66,76,78]; 
 
     bemobil_xdf2bids(bemobil_config, numericalIDs)
 
@@ -129,42 +76,6 @@ The first section writes the struct "bemobil_config" with some bids-specific fie
     bemobil_config.bids_eeg_keyword         = {'BrainVision'}; 
     bemobil_config.bids_task_label          = 'walking';
     
-    % custom function names - customization highly recommeded
-    bemobil_config.bids_motionconvert_custom    = 'bids_motionconvert_mobiworkshop';
-    bemobil_config.bids_parsemarkers_custom     = 'bids_parsemarkers_mobiworkshop';
-
-
-The last two fields are needed when you want to operate on the motion or event data more closely and will be described later in section **Custom functions used for .xdf to BIDS conversion**. Custom functions are essential for sharing data with a full set of metadata and also for parsing events properly. Even when it works without custom functions, it is highly recommended that one looks at each default files (bemobil_bids_motionconvert.m, bemobil_bids_parsemarkers.m) to double check what happens. 
-Some more detailed description of the four BIDS specific fields below.
-
-       bemobil_config.bids_data_folder     = '1_BIDS-data\';  
-
-type : STRING  
-default value : '1_BIDS-data\'   
-This is the folder in which all files are going to be written.
-                                          
-                                          
-       bemobil_config.bids_rbsessions       = [1,1,1,1 ; 1,0,0,0];  
-
-type : LOGICALS of size numel(filenames) X numel(rigidbody_streams)      
-default value : LOGICAL ones of size numel(filenames) X numel(rigidbody_streams)       
-This indicates which streams are included in repective recording sessions. For instance, in the example above, playerTransform might only be present in session 'VR', so the first row '1,1,1,1' means all rigidbody streams are present in 'VR' session but the '1,0,0,0' in the second row means only the first type of rigidbody is in session 'desktop'.
-       
-      
-      bemobil_config.bids_eeg_keyword      = {'EEG'}; 
-       
-type : Cell  
-default value : {'EEG'}  
-A cell containing the keyword to be used to identify EEG stream.
-
-
-       bemobil_config.bids_task_label      = 'walking';
-
-type : STRING  
-default value : 'defaulttask'  
-Task label to be used in constructing bids filenames with no '_' or '-' character
-  
-
 ### 2. Specify general information about the data set
 
 The next step is to specify general metadata about the data set. Every data set in BIDS **must** include this information about the authors, institution, and the task. For details please refer to [BIDS page for modality agnostic files](https://bids-specification.readthedocs.io/en/stable/03-modality-agnostic-files.html).
