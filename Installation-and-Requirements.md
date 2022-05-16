@@ -10,7 +10,7 @@ BeMoBIL pipeline requires the following to be installed to optimally operate.
 Except for the Matlab version & toolboxes, we provide download links to all of the tools the pipeline depends on. 
 
 ## MATLAB 
-The pipeline was created using Matlab R2019. Recommended R2019a or above. 
+The pipeline was created using Matlab R2020b. Required R2020a or above. 
 
 ### Required MATLAB toolboxes
 - Signal Processing Toolbox
