@@ -23,7 +23,7 @@ Recommended v2020 or above.
  
 ### Required EEGLAB Plug-ins
 See also documentation for [EEGLAB Plugin Manager](https://sccn.ucsd.edu/eeglab/plugin_uploader/plugin_list_all.php)   
-- Standard plugins: Clone recursively (git clone -recursive) or install via the EEGLAB plugin manager  
+- Standard plugins: These are provided if using an EEGLAB version from the SCCN download. Otherwise clone recursively (git clone -recursive) or install via the EEGLAB plugin manager  
   [IClabel](https://github.com/sccn/ICLabel)  
   [Clean_rawdata](https://github.com/sccn/clean_rawdata)  
   [dipfit](https://github.com/sccn/dipfit)  
