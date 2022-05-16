@@ -1,4 +1,4 @@
-Throughout the pipeline, figures are created to enable quick checks if the processing worked as anticipated. They are located within the data folder of each participant and level. They contain the participant prefix and number in the beginning (in the following examples, these are `'vp_'` and `66`, respectively), and all plots are created both as `.png` and as `.fig` files (to be opened in MATLAB). 
+Throughout the pipeline, figures are created to enable quick checks if the processing worked as anticipated. They are located within the data folder of each participant and level. They contain the participant prefix and number in the beginning (e.g. `'vp_'` and `66`, respectively), and all plots are created both as `.png` and as `.fig` files (to be opened in MATLAB). 
 
 ## EEG Preprocessing
 
