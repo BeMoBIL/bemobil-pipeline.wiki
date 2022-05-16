@@ -40,6 +40,10 @@ It is possible to remove ICs outside of the head, have a residual variance thres
 
 The ICA processing thus far happened on high-pass filtered data. Since many final measures require the data to be filtered with a lower filter cutoff (e.g. ERPs at ~0.2 Hz), the computed AMICA information including rejections and dipole fitting is copied back to the initial preprocessed dataset. This will then be stored in the folder specified by `bemobil_config.single_subject_analysis_folder` with the name specified by `bemobil_config.preprocessed_and_ICA_filename`. This data is identical to the preprocessed data but contains ICA information that can be used for cleaning.
 
+## Final filter
+
+In order to provide a directly usable data set, a final filter is applied using the `bemobil_config.final_filter_lower_edge` (high-pass filter, recommended 0.2 Hz) and `bemobil_config.final_filter_higher_edge` (low-pass, recommended empty, i.e. not used). This filter will be applied to all sets in the `bemobil_config.single_subject_analysis_folder`. Using the recommended 0.2 Hz high-pass filter will remove slow drifts in the data, but leave all relevant information intact, even for ERP analysis.
+
 ## Cleaning with IC Label
 
 As a very last step, the data is cleaned with the [ICLabel](https://www.sciencedirect.com/science/article/abs/pii/S1053811919304185) classifier as specified in `bemobil_config.iclabel_classifier`. In our experience on MoBI datasets, the `'lite'` classifier works better than the `'default'` one, especially in detecting muscle ICs. If it is only important to detect brain ICs, the `'default'` classifier might work better.
