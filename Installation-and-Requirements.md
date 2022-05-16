@@ -32,9 +32,7 @@ See also documentation for [EEGLAB Plugin Manager](https://sccn.ucsd.edu/eeglab/
 - [bids-matlab-tools](https://github.com/sccn/bids-matlab-tools)
 - [bva-io](https://github.com/arnodelorme/bva-io) 
 - [FieldTrip](https://github.com/fieldtrip/fieldtrip) or FieldTrip LITE for data2bids sufficiently new version (from April 2021 onwards, LITE via the EEGLAB plugin manager is also good)
-
-## Other required tools 
-- Both [NoiseTools](http://audition.ens.fr/adc/NoiseTools/src/) and [Zapline-Plus](https://github.com/MariusKlug/zapline-plus) (wrapper for a function of noisetools) for line noise removal 
+- [Zapline-plus](https://github.com/MariusKlug/zapline-plus) for line noise removal 
 
 ## Noteworthy additions for follow-up processing 
 
