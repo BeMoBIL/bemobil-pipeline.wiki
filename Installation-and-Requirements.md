@@ -30,8 +30,11 @@ See also documentation for [EEGLAB Plugin Manager](https://sccn.ucsd.edu/eeglab/
   [firfilt](https://github.com/widmann/firfilt)  
 - AMICA, see the website of [Jason Palmer](https://sccn.ucsd.edu/~jason/amica_web.html) for setup. The MPICH installation file comes with the plugin when downloading AMICA via the EEGLAB plugin manager. 
 - [bva-io](https://github.com/arnodelorme/bva-io) 
-- [FieldTrip](https://github.com/sjeung/fieldtrip) - this is our own version soon to be merged officially
 - [Zapline-plus](https://github.com/MariusKlug/zapline-plus) for line noise removal 
+
+## Additional toolboxes
+
+[FieldTrip](https://github.com/sjeung/fieldtrip) - this is our own version soon to be merged officially
 
 ## Noteworthy additions for follow-up processing 
 
