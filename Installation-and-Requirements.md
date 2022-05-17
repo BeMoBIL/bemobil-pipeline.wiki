@@ -29,9 +29,8 @@ See also documentation for [EEGLAB Plugin Manager](https://sccn.ucsd.edu/eeglab/
   [dipfit](https://github.com/sccn/dipfit)  
   [firfilt](https://github.com/widmann/firfilt)  
 - AMICA, see the website of [Jason Palmer](https://sccn.ucsd.edu/~jason/amica_web.html) for setup. The MPICH installation file comes with the plugin when downloading AMICA via the EEGLAB plugin manager. 
-- [bids-matlab-tools](https://github.com/sccn/bids-matlab-tools)
 - [bva-io](https://github.com/arnodelorme/bva-io) 
-- [FieldTrip](https://github.com/fieldtrip/fieldtrip) or FieldTrip LITE for data2bids sufficiently new version (from April 2021 onwards, LITE via the EEGLAB plugin manager is also good)
+- [FieldTrip](https://github.com/sjeung/fieldtrip) - this is our own version soon to be merged officially
 - [Zapline-plus](https://github.com/MariusKlug/zapline-plus) for line noise removal 
 
 ## Noteworthy additions for follow-up processing 
