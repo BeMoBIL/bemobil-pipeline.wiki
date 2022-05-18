@@ -67,14 +67,21 @@ The processing consists of two main parts:
 
 This can be looped over all subjects (see `example_bemobil_process_all_EEG_data.m` for an example). During or after the processing, it is important to check the analytics plots as described in [this guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/A-guide-to-the-analytics-figures).
 
-## Motion processing
+## Motion and eye tracking processing
 
-Entry coming soon.
+The BeMoBIL pipeline also contains automatic cleaning and processing of motion data, including computing derivatives and generating basic motion onset and offset events. [This guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/motion-processing) describes the steps in details.
+
+Eye data can be analyzed in addition, where blink events are detected and interpolated automatically. The processing is described [here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/eye-processing).
+
 
 ## Post-processing checks
 
-No algorithm is perfect. While we strive to create a pipeline that runs fully automatic once it is set up, we cannot guarantee the quality of the results. Hence, the pipeline includes figures for many steps that allow checking the entire process and see whether things look as they should. These are located within the folders of each participant in each level. In [this guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/A-guide-to-the-analytics-figures) we explain the figures and their interpretation in detail.
+No algorithm is perfect. While we strive to create a pipeline that runs fully automatic once it is set up, we cannot guarantee the quality of the results. Hence, the pipeline includes figures for many steps that allow checking the entire process and see whether things look as they should. These are located within the folders of each participant in each level, and a script is provided that copies them all in a top level folder (see processing example). In [this guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/A-guide-to-the-analytics-figures) we explain the figures and their interpretation in detail.
 
 ## Repeated clustering of ICs
 
-Entry coming soon.
+Clustering independent components for group-level source analysis is not a trivial task and using the standard k-means approach provided by EEGLAB, it is not guaranteed that the results are reproducible. [This guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/repeated-clustering) explains the problem and our solution based on a repeated clustering approach.
+
+## Miscellaneous functions
+
+The toolbox contains several additional miscellaneous functions ranging from an automatic detection of bad epochs over heart beat detection to specific plot options for motion and eye data. [Here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/miscellaneous-functions), we describe the most important functions and their use.
