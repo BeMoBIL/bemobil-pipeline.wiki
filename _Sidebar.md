@@ -7,7 +7,7 @@
 * [EEG processing](https://github.com/BeMoBIL/bemobil-pipeline/wiki/EEG-processing)
     * [Preprocessing](https://github.com/BeMoBIL/bemobil-pipeline/wiki/EEG-Preprocessing)
     * [AMICA](https://github.com/BeMoBIL/bemobil-pipeline/wiki/AMICA-processing)
-* [Other data processing]
+* Other data processing
     * [Motion](https://github.com/BeMoBIL/bemobil-pipeline/wiki/motion-processing)
     * [Eye](https://github.com/BeMoBIL/bemobil-pipeline/wiki/eye-processing)
     * [Heart](https://github.com/BeMoBIL/bemobil-pipeline/wiki/heart-processing)
