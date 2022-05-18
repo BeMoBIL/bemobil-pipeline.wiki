@@ -20,7 +20,7 @@ The final processed motion set is then stored on disk in the folder specified in
 
 # Event creation
 
-The toolbox comes with an option to detect motion start and stop events. This function detects motion starts and stops based on a coarse and fine threshold of one or more given channels. If more than one channel is given, the square root of the sum of squares is taken as the detection data. A movement is detected firstly based on a coarse threshold of a given quantile of the data, then a fine threshold is applied afterwards based on the fine threshold quantile in a buffer around the detected coarse movement. Events and used parameters are stored in the EEG.etc struct so they can be copied between synchronized data sets of different modalities.
+The toolbox comes with an option to detect motion start and stop events. The `bemobil_detect_motion_startstops` function detects motion starts and stops based on a coarse and fine threshold of one or more given channels. If more than one channel is given, the square root of the sum of squares is taken as the detection data. A movement is detected firstly based on a coarse threshold of a given quantile of the data, then a fine threshold is applied afterwards based on the fine threshold quantile in a buffer around the detected coarse movement. Events and used parameters are stored in the EEG.etc struct so they can be copied between synchronized data sets of different modalities.
 
 The algorithm was first used and published in Gramann, K., Hohlefeld, F.U., Gehrke, L. et al. Human cortical dynamics
 during full-body heading changes. Sci Rep 11, 18186 (2021). https://doi.org/10.1038/s41598-021-97749-8.
