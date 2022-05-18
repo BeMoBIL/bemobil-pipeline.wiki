@@ -67,12 +67,13 @@ The processing consists of two main parts:
 
 This can be looped over all subjects (see `example_bemobil_process_all_EEG_data.m` for an example). During or after the processing, it is important to check the analytics plots as described in [this guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/A-guide-to-the-analytics-figures).
 
-## Motion and eye tracking processing
+## Other data processing
 
 The BeMoBIL pipeline also contains automatic cleaning and processing of motion data, including computing derivatives and generating basic motion onset and offset events. [This guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/motion-processing) describes the steps in details. This can be looped over all subjects (see `example_bemobil_process_all_motion_data.m` for an example).
 
 Eye data can be analyzed in addition, where blink events are detected and interpolated automatically. The processing is described [here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/eye-processing). This can be looped over all subjects (see `example_bemobil_process_all_eye_data.m` for an example).
 
+Lastly, heart beats can be detected using the Pan-Tompkins algorithm as described [here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/heart-processing). While high-density EEG may contain a usable heart-component, it is risky to process and trust this automatically, which is why no complete automatic example script exists for this.
 
 ## Post-processing checks
 
@@ -84,4 +85,4 @@ Clustering independent components for group-level source analysis is not a trivi
 
 ## Miscellaneous functions
 
-The toolbox contains several additional miscellaneous functions ranging from an automatic detection of bad epochs over heart beat detection to specific plot options for motion and eye data. [Here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/miscellaneous-functions), we describe the most important functions and their use.
+The toolbox contains several additional miscellaneous functions ranging from an automatic detection of bad epochs over additional signal decomposition options to specific plot options for motion and eye data. [Here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/miscellaneous-functions), we describe the most important functions and their use.
