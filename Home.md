@@ -69,9 +69,9 @@ This can be looped over all subjects (see `example_bemobil_process_all_EEG_data.
 
 ## Motion and eye tracking processing
 
-The BeMoBIL pipeline also contains automatic cleaning and processing of motion data, including computing derivatives and generating basic motion onset and offset events. [This guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/motion-processing) describes the steps in details.
+The BeMoBIL pipeline also contains automatic cleaning and processing of motion data, including computing derivatives and generating basic motion onset and offset events. [This guide](https://github.com/BeMoBIL/bemobil-pipeline/wiki/motion-processing) describes the steps in details. This can be looped over all subjects (see `example_bemobil_process_all_motion_data.m` for an example).
 
-Eye data can be analyzed in addition, where blink events are detected and interpolated automatically. The processing is described [here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/eye-processing).
+Eye data can be analyzed in addition, where blink events are detected and interpolated automatically. The processing is described [here](https://github.com/BeMoBIL/bemobil-pipeline/wiki/eye-processing). This can be looped over all subjects (see `example_bemobil_process_all_eye_data.m` for an example).
 
 
 ## Post-processing checks
