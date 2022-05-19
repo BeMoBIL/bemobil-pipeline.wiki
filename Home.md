@@ -27,21 +27,22 @@ A guide to setting up the necessary tools and dependencies for the pipeline can 
 
 ## Overview
 
-For getting started, we recommend you to have a look at the following scripts in the root directory of the pipeline. 
+For a quick start, we recommend you to have a look at the following scripts in the root directory of the pipeline. 
 
+    example_bemobil_config.m
+    example_bemobil_import.m
     example_bemobil_process_all_EEG_data.m
     example_bemobil_process_all_motion_data.m
-    example_bemobil_config.m
-    example_bids_metadata.m
 
+The scripts `example_bemobil_import.m`, `example_bemobil_process_all_EEG_data.m` and `example_bemobil_process_all_motion_data.m` will all load `example_bemobil_config.m`. So the configuration file serves as the summary of settings used throughout the pipeline. Comments within the files explain the parameters. These scripts are the only scripts that need to be run. They contain all steps from the source xdf data over the raw imported data to the processed and cleaned data, and allow batch processing of all subjects.
 
-The two scripts `example_bemobil_process_all_EEG_data.m` and `example_bemobil_process_all_motion_data.m` will both load `example_bemobil_config.m`. So the configuration file serves as the summary of settings used throughout the pipeline. Comments within the file explain the parameters. These two scripts are the only scripts that need to be run, and if you have no motion data, the script `example_bemobil_process_all_EEG_data.m` is the only script that needs to be run. They contain all steps from the raw to the processed and cleaned data including running the config, loading the data, as well as preprocessing, and cleaning with AMICA. They allow batch processing of all subjects.
-
-The `example_bids_metadata.m` script contains the metadata struct that one can enter as input to `bemobil_xdf2bids.m`. If you already have your data in BIDS or do not need to add metadata during xdf to bids conversion, you may skip this step by commenting out corresponding lines in `example_bemobil_process_all_EEG_data.m` which contains codes that import data. Specific instruction is given as comments. If you already have your data in BIDS, you can as well skip this part.  
+The `example_bemobil_import.m` script contains an exemplary import process from xdf over BIDS to EEGLAB structure. If you already have your data in EEGLAB set files you may skip this step entirely, if you have your data already in BIDS, you can just run the bottom part that loads from BIDS to EEGLAB set. Specific instruction is given as comments.
 
 Here is an example of the final BeMoBIL pipeline output :   
 
 ![folder structure of the pipeline output](https://raw.githubusercontent.com/BeMoBIL/bemobil-pipeline/master/wiki_images/mainwiki/output-folders.png)
+
+In the single subject EEG analysis folder there are two final data sets after the complete processing is done (`xxx_preprocessed_and_ICA.set` and `xxx_cleaned_with_ICA.set`). Both sets have basic preprocessing done (line noise removal, channel locations, channel interpolation, removal of very slow trends), and contain ICA information. The `xxx_cleaned_with_ICA.set` file additionally has ICs removed as determined by the settings for ICLabel in the pipeline config. If ICA was only meant to be used for cleaning, any kind of sensor-level analysis (like ERPs at Pz electrode) can now be performed on the cleaned data. If the end goal is source analysis, and potentially analysis of muscle or eye activity in conjunction with other MoBI modalities, this data is still available in `xxx_preprocessed_and_ICA.set`. Consider [our repeated clustering approach](https://github.com/BeMoBIL/bemobil-pipeline/wiki/repeated-clustering) in that case.
 
 ## Data import
 
