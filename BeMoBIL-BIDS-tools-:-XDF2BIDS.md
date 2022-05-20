@@ -18,8 +18,8 @@ Here we have an example data set from a dual task experiment, where participants
 In the xdf file, you will find eeg and motion data as separate streams. 
 To explore the structure of your xdf file, one can do the following after adding their bemobil pipeline and fieldtrip to Matlab path.
 
-     ftPath = fileparts(which('ft_defaults'));
-     addpath(fullfile(ftPath, 'external','xdf')); 
+    ftPath = fileparts(which('ft_defaults'));
+    addpath(fullfile(ftPath, 'external','xdf')); 
 
     % file name 
     xdfFilePath                 = 'source-data\vp_24\vp_24_walk.xdf';
@@ -97,31 +97,10 @@ For different tracking systems, this part is looped over.
     bemobil_xdf2bids(config); 
 
 
-
 ***
 
 ## Usage 2. "Full BIDS" with metadata for data sharing 
-### 1. Fill out the relevant fields in bemobil_config struct
-
-Following is a detailed description of the example script 'example_bemobil_bids_xdf2bids.m' 
-The first section writes the struct "bemobil_config" with some bids-specific fields.
-
-    bemobil_config.study_folder             = 'M:\8_Conferences\MoBI Workshop\data\';
-    bemobil_config.filename_prefix          = 'vp_';
-    bemobil_config.source_data_folder       = '0_source-data\';
-    bemobil_config.session_names            = {'walk'};  
-    bemobil_config.rigidbody_streams        = {'PhaseSpace_Rigid1','PhaseSpace_Rigid2', 'PhaseSpace_Rigid3', ...
-                                               'PhaseSpace_Rigid4','PhaseSpace_Rigid5', 'PhaseSpace_Rigid6', ...
-                                               'PhaseSpace_Rigid7','PhaseSpace_Rigid8', 'PhaseSpace_Rigid9'};
-    bemobil_config.channel_locations_filename = '_eloc.elc';                            
-
-    % bids fields 
-    bemobil_config.bids_data_folder         = '1_BIDS-data\';
-    bemobil_config.bids_rbsessions          = true(1,numel(bemobil_config.rigidbody_streams));
-    bemobil_config.bids_eeg_keyword         = {'BrainVision'}; 
-    bemobil_config.bids_task_label          = 'walking';
-    
-### 2. Specify general information about the data set
+### 1. Specify general information about the data set
 
 The next step is to specify general metadata about the data set. Every data set in BIDS **must** include this information about the authors, institution, and the task. For details please refer to [BIDS page for modality agnostic files](https://bids-specification.readthedocs.io/en/stable/03-modality-agnostic-files.html).
 
@@ -150,11 +129,13 @@ The next step is to specify general metadata about the data set. Every data set 
     general_info.task                                    = bemobil_config.bids_task_label;  
 
 
-### 3. Specify eeg metadata   
+### 2. Specify eeg metadata   
+
     eeg_info.eeg.PowerLineFrequency                       = 50;                    
     eeg_info.eeg.EEGReference                            = 'FCz';  
 
-### 4. Specify motion metadata    
+### 3. Specify motion metadata    
+
     % data type and acquisition label   
     motion_info.acq                                     = 'PhS';  
 
@@ -163,9 +144,9 @@ The next step is to specify general metadata about the data set. Every data set 
     motion_info.motion.ManufacturersModelName           = 'Impulse X2';  
     motion_info.motion.RecordingType                    = 'continuous';  
 
-### 5. Specify participant information  
+### 4. Specify participant information  
 
-Finally, participant information is **recommended** to be specified also following the description in [BIDS page for modality agnostic files](https://bids-specification.readthedocs.io/en/stable/03-modality-agnostic-files.html).
+Participant information is **recommended** to be specified also following the description in [BIDS page for modality agnostic files](https://bids-specification.readthedocs.io/en/stable/03-modality-agnostic-files.html).
 
     % here describe the fields in the participant file
     % for numerical values  : 
@@ -200,12 +181,13 @@ This part above is going to be used in writing a Json file for participant data.
 
 Note that the first column of this table is reserved for numerical IDs of the participants. It is then followed by the names of variables you have described in **subject_info.fields**.   
 
+### 5. Loop over xdf files and fill out configuration for each file  
 
 ### 6. Convert  
 
-Finally, you can now call function **bemobil_xdf2bids.m** with all of the structs above as inputs. If you skip the metadata, the first two inputs "bemobil_config" and "numericalIDs" will suffice.
+Finally, you can now call function **bemobil_xdf2bids.m** with all of the structs above as inputs. 
 
-        bemobil_xdf2bids(bemobil_config, numericalIDs, 'general_metadata', general_info, 'motion_metadata', motion_info, 'eeg_metadata', eeg_info, 'participant_metadata', subject_info)
+        bemobil_xdf2bids(config, general_metadata', general_info, 'motion_metadata', motion_info, 'eeg_metadata', eeg_info, 'participant_metadata', subject_info)
 
 
 ## For other modalities than EEG and motion 
