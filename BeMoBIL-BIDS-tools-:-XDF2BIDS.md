@@ -9,59 +9,94 @@ For detailed description of the output structure, please refer to **BIDS extensi
 
 # Example data set
 
-Here we have an example data set from a dual task experiment, where participants performed a cognitive task while walking or while standing. For a single participant, there are two xdf files, one for each session (walking and standing).   
+Here we have an example data set from a dual task experiment, where participants performed a visual discrimination task while walking.  
 
     source-data/
-         vp_64/
-             vp_64_walk.xdf  
-             vp_64_stand.xdf  
+         vp_24/
+             vp_24_walk.xdf  
 
 In the xdf file, you will find eeg and motion data as separate streams. 
+To explore the structure of your xdf file, one can do the following after adding their bemobil pipeline and fieldtrip to Matlab path.
 
-     ...[xdf structure]
+     ftPath = fileparts(which('ft_defaults'));
+     addpath(fullfile(ftPath, 'external','xdf')); 
 
-Below is what the files look like after conversion. Now the EEG and motion data that was in a single xdf file are separated into different files in their own BIDS formats (metadata files omitted in this example). 
+    % file name 
+    xdfFilePath                 = 'source-data\vp_24\vp_24_walk.xdf';
+
+    % load xdf streams 
+    xdfStreams                  = load_xdf(xdfFilePath); 
+    nStreams                    = numel(xdfStreams); 
+
+    % list all channel names per stream
+    for iStream = 1:nStreams
+        xdfStreams{iStream}.info.name
+        if isfield(xdfStreams{iStream}.info.desc, 'channels') % some streams do not have channels
+            cellfun(@(x) x.label, xdfStreams{iStream}.info.desc.channels.channel, 'UniformOutput', false)'
+        end
+    end
+
+This will display the stream names and channel names contained in each stream like below. There are 9 streams, that track 9 different body parts. As each stream has its own sample number and time stamps, they are considered to be 9 different tracking systems in BIDS-Motion.
+
+    ans =
+
+    'PhaseSpace_Rigid1'
+
+
+    ans =
+
+      8×1 cell array
+
+        {'Rigid1_X'   }
+        {'Rigid1_Y'   }
+        {'Rigid1_Z'   }
+        {'Rigid1_A'   }
+        {'Rigid1_B'   }
+        {'Rigid1_C'   }
+        {'Rigid1_D'   }
+        {'Rigid1_Conf'}
+
+After conversion to BIDS, the data in the xdf file will be stored like the following. Now the EEG and motion data that was in a single xdf file are separated into different files in their own BIDS formats (metadata files omitted in this example). Motion data are separately saved as 9 different tracking systems. 
 
     1_BIDS-data/
-        sub-064/
-             ses-walk/
-                  eeg/
-                     sub-64_ses-walk_task-VisualDiscrimination_eeg.eeg
-                  motion/
-                     sub-64_ses-walk_task-VisualDiscrimination_tracksys-PhaseSpaceHead_motion.tsv 
-                     sub-64_ses-walk_task-VisualDiscrimination_tracksys-PhaseSpaceLeftForeFoot_motion.tsv 
+        sub-24/
+            eeg/
+               sub-24_task-VisualDiscrimination_eeg.eeg
+            motion/
+               sub-24_task-VisualDiscrimination_tracksys-PhaseSpaceHead_motion.tsv 
+               sub-24_task-VisualDiscrimination_tracksys-PhaseSpaceLeftForeFoot_motion.tsv 
                      ...
-                     sub-64_ses-walk_task-VisualDiscrimination_tracksys-PhaseSpaceRightAnkle_motion.tsv 
-              
-             ses-stand/
-                  eeg/
-                     sub-64_ses-stand_task-VisualDiscrimination_eeg.eeg
-                  motion/
-                     sub-64_ses-stand_task-VisualDiscrimination_tracksys-PhaseSpaceHead_motion.tsv 
-                     sub-64_ses-stand_task-VisualDiscrimination_tracksys-PhaseSpaceLeftForeFoot_motion.tsv 
-                     ...
-                     sub-64_ses-stand_task-VisualDiscrimination_tracksys-PhaseSpaceRightAnkle_motion.tsv 
+               sub-24_task-VisualDiscrimination_tracksys-PhaseSpaceRightAnkle_motion.tsv 
 
 ***
 
 ## Usage 1. "Express", or "import-only"
 
-This part is looped over each xdf **file**. The configuration input serves to inform bemobil_xdf2bids function of how to find streams and channels correctly. 
+This part is looped over each xdf **file**. The configuration input serves to inform bemobil_xdf2bids function of how to find streams and channels correctly. Note how some of the fields take their values from metadata fields in xdf. The comments specify where to find the strings to enter in these fields.
 
     config                        = []; 
-    config.filename               = '...source-data\vp-64'\vp_64_walk.xdf';  % required, string, full path to the xdf file 
+    config.filename               = '...source-data\vp-64'\vp_24_walk.xdf';  % required, string, full path to the xdf file 
     config.bids_target_folder     = '...\BIDS-data';                    % required, string, bids target folder to be created
-    config.subject                = 64;                                 % required, subject numerical ID
-    config.session                = 'walk';                             % optional, string, session name if there were multiple sessions 
+    config.subject                = 24;                                 % required, subject numerical ID
     config.task                   = 'VisualDiscrimination';             % optional, string, task name, default value 'defaultTask'
 
     config.eeg.stream_name        = 'BrainVision';                      % required, string, a unique keyword in EEG stream to be searched for
 
-    config.motion.streams{1}.xdfname = 'RigidBody_1';                   % required, keyword in stream name, searched for in field "xdfdata{streamIndex}.info.name"
-    config.motion.streams{1}.bidsname  = 'PhaseSpaceHead';              % optional, name to be assgined in BIDS file name key-value pair as tracking system name  
-    config.motion.streams{1}.tracked_points   = {'torso','leftLeg', 'rightLeg'}; %  keyword in channel names, indicating which object (tracked point) is included in the stream
+
+For different tracking systems, this part is looped over. 
+
+    % cell array of tracking system names to be assigned to the streams
+    bidsNames                     =  { 'PhaseSpaceHead', 'PhaseSpaceLeftThigh', 'PhaseSpaceLeftLowerLeg','PhaseSpaceLeftAncle', 'PhaseSpaceLeftForeFoot', 'PhaseSpaceRightThigh','PhaseSpaceRightLowerLeg', 'PhaseSpaceRightAncle', 'PhaseSpaceRightForeFoot'};
+
+    for iMotionStream = 1:9
+        config.motion.streams{iMotionStream}.xdfname = ['PhaseSpace_Rigid' num2str(iMotionStream)]; % required, keyword in stream name, searched for in field "xdfdata{streamIndex}.info.name"
+        config.motion.streams{iMotionStream}.bidsname  = bidsNames{iMotionStream}; % optional, name to be assgined in BIDS file name key-value pair as tracking system name
+        config.motion.streams{iMotionStream}.tracked_points = {['Rigid' num2str(iMotionStream)]}; % reuired, keyword in channel names, indicating which object (tracked point) is included in the stream
+    end
 
     bemobil_xdf2bids(config); 
+
+
 
 ***
 
