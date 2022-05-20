@@ -1,57 +1,67 @@
-## To convert .xdf to BIDS...  
-
-Dependencies
+# Dependencies
 
 - **[FieldTrip](https://github.com/fieldtrip/fieldtrip)**     
-data2bids version higher than 20210413 is required. 
+data2bids version in [this repository](https://github.com/sjeung/fieldtrip) (branch motion2bids) is required. 
 
-# How to use 
+# Overview
 
-## Naming and organizing your files
+For detailed description of the output structure, please refer to **BIDS extension proposal for Motion data ([BEP 029](https://docs.google.com/document/d/1iaaLKgWjK5pcISD1MVxHKexB3PZWfE2aAC5HF_pCZWo/edit?usp=sharing))**. The output can be validated using a bids-validator [version in development](https://github.com/sjeung/bids-validator).
 
-First, suppose your source data looks something like this (in this case, there are two sessions per participant. One where they walk, one where they stand) :   
+# Example data set
 
-    0_source-data/
-         vp_64/vp_64_walk.xdf  
-         vp_64/vp_64_stand.xdf  
+Here we have an example data set from a dual task experiment, where participants performed a cognitive task while walking or while standing. For a single participant, there are two xdf files, one for each session (walking and standing).   
 
-         vp_66/vp_66_walk.xdf  
-         vp_66/vp_66_stand.xdf  
+    source-data/
+         vp_64/
+             vp_64_walk.xdf  
+             vp_64_stand.xdf  
 
-Below is what the files look like after conversion. Now the EEG and motion data that was in a single .xdf file are separated into different files in their own BIDS formats (metadata files omitted in this example). 
-BIDS has this field called 'bids_task_label' that will look like this ('task-**walking**') for BIDS-formatted files after conversion.
+In the xdf file, you will find eeg and motion data as separate streams. 
+
+     ...[xdf structure]
+
+Below is what the files look like after conversion. Now the EEG and motion data that was in a single xdf file are separated into different files in their own BIDS formats (metadata files omitted in this example). 
 
     1_BIDS-data/
-        sub-064/ses-walk/eeg/sub-064_ses-walk_task-walking_eeg.eeg
-        sub-064/ses-walk/beh/sub-064_ses-walk_task-walking_motion.tsv 
-        sub-064/ses-stand/eeg/sub-064_ses-stand_task-walking_eeg.eeg
-        sub-064/ses-stand/beh/sub-064_ses-stand_task-walking_motion.tsv
-
-        sub-066/ses-walk/eeg/sub-066_ses-walk_task-walking_eeg.eeg
-        sub-066/ses-walk/beh/sub-066_ses-walk_task-walking_motion.tsv
-        sub-066/ses-stand/eeg/sub-066_ses-stand_task-walking_eeg.eeg
-        sub-066/ses-stand/beh/sub-066_ses-stand_task-walking_motion.tsv
+        sub-064/
+             ses-walk/
+                  eeg/
+                     sub-64_ses-walk_task-VisualDiscrimination_eeg.eeg
+                  motion/
+                     sub-64_ses-walk_task-VisualDiscrimination_tracksys-PhaseSpaceHead_motion.tsv 
+                     sub-64_ses-walk_task-VisualDiscrimination_tracksys-PhaseSpaceLeftForeFoot_motion.tsv 
+                     ...
+                     sub-64_ses-walk_task-VisualDiscrimination_tracksys-PhaseSpaceRightAnkle_motion.tsv 
+              
+             ses-stand/
+                  eeg/
+                     sub-64_ses-stand_task-VisualDiscrimination_eeg.eeg
+                  motion/
+                     sub-64_ses-stand_task-VisualDiscrimination_tracksys-PhaseSpaceHead_motion.tsv 
+                     sub-64_ses-stand_task-VisualDiscrimination_tracksys-PhaseSpaceLeftForeFoot_motion.tsv 
+                     ...
+                     sub-64_ses-stand_task-VisualDiscrimination_tracksys-PhaseSpaceRightAnkle_motion.tsv 
 
 ***
 
 ## Usage 1. "Express", or "import-only"
 
-    % configuration 
-    %--------------------------------------------------------------------------
-    %--------------------------------------------------------------------------
-    bemobil_config.source_data_folder       = '0_surce-data\';
-    bemobil_config.session_names            = {'walk'}; 
-    bemobil_config.channel_locations_filename = [];
+This part is looped over each xdf **file**. The configuration input serves to inform bemobil_xdf2bids function of how to find streams and channels correctly. 
 
-    % keywords for identifying motion streams to process
-    bemobil_config.rigidbody_streams        = {'PhaseSpace_Rigid1','PhaseSpace_Rigid2', 'PhaseSpace_Rigid3', ...
-                                            'PhaseSpace_Rigid4','PhaseSpace_Rigid5', 'PhaseSpace_Rigid6', ...
-                                            'PhaseSpace_Rigid7','PhaseSpace_Rigid8', 'PhaseSpace_Rigid9'};
+    config                        = []; 
+    config.filename               = '...source-data\vp-64'\vp_64_walk.xdf';  % required, string, full path to the xdf file 
+    config.bids_target_folder     = '...\BIDS-data';                    % required, string, bids target folder to be created
+    config.subject                = 64;                                 % required, subject numerical ID
+    config.session                = 'walk';                             % optional, string, session name if there were multiple sessions 
+    config.task                   = 'VisualDiscrimination';             % optional, string, task name, default value 'defaultTask'
 
-    bemobil_config.bids_eeg_keyword          = 'BrainVision';                 
+    config.eeg.stream_name        = 'BrainVision';                      % required, string, a unique keyword in EEG stream to be searched for
 
-    bemobil_xdf2bids(bemobil_config, numericalIDs)
+    config.motion.streams{1}.xdfname = 'RigidBody_1';                   % required, keyword in stream name, searched for in field "xdfdata{streamIndex}.info.name"
+    config.motion.streams{1}.bidsname  = 'PhaseSpaceHead';              % optional, name to be assgined in BIDS file name key-value pair as tracking system name  
+    config.motion.streams{1}.tracked_points   = {'torso','leftLeg', 'rightLeg'}; %  keyword in channel names, indicating which object (tracked point) is included in the stream
 
+    bemobil_xdf2bids(config); 
 
 ***
 
@@ -163,29 +173,6 @@ Finally, you can now call function **bemobil_xdf2bids.m** with all of the struct
         bemobil_xdf2bids(bemobil_config, numericalIDs, 'general_metadata', general_info, 'motion_metadata', motion_info, 'eeg_metadata', eeg_info, 'participant_metadata', subject_info)
 
 
-
-## For importing EEG only
-If your data only contains EEG streams, simply set **bemobil_config.other_data_types = {}**. If this field is not created, the scripts automatically assume that your data contains EEG + Motion. 
-
 ## For other modalities than EEG and motion 
 
-One can import them as type "generic physiological data (PHYSIO)". The is done by setting **bemobil_config.other_data_types = {'physio'}**. This can be used to import any continuous recordings. The metadata is minimal and the channel names will be saved in the resulting **_physio.json** file in field "Columns". Because it can deal with generic data types, it doesn't do any type-specific processing and relies heavily on channel labels in .xdf file. 
-
-If you have both motion AND physio data,  **bemobil_config.other_data_types = {'physio', 'motion'}** is possible. Below is an example of conversion config for .xdf containing both motion and physio. Analogous to motion data, one can specify the stream keywords from the .xdf to indicate which streams are to be imported as physio (bemobil_config.physio_streams) and which streams are included in which sessions.  
-
-
-    % example of data containing both motion and physio (force plate) data. There were 4 experimental sessions. 
-    bemobil_config.other_data_types         = {'motion', 'physio'}; 
-
-    % these streams should be processed as rigid body streams containing 3 dof position and 3 dof orientation data (e.g. derivatives and filters applied)
-    bemobil_config.rigidbody_streams        = {'TrackerBlue','TrackerYellow', 'TrackerRed', ...
-                                            'TrackerWhite','TrackerGreen'};
-    bemobil_config.rigidbody_names          =  {'RightFoot', 'Hip', 'RightHand', ...
-                                            'LeftHand', 'LeftFoot'}; 
-    bemobil_config.rigidbody_anat           = {'right forefoot', 'hip', 'right back of the hand', ...
-                                            'left back of the hand', 'left forefood'};                          
-    bemobil_config.bids_rb_in_sessions      = [1,1,1,1,1; 1,1,1,1,1; 1,1,1,1,1; 0,0,0,0,0]; sessions                                        
-                                      
-    % physio data 
-    bemobil_config.physio_streams           = {'ForcePlateData'};
-    bemobil_config.bids_phys_in_sessions      = [1; 1; 1; 1]; sessions   
+One can import them as type "generic physiological data (PHYSIO)". This can be used to import any continuous recordings. The metadata is minimal and the channel names will be saved in the resulting **_physio.json** file in field "Columns". Because it can deal with generic data types, it doesn't do any type-specific processing. 
