@@ -1,7 +1,7 @@
 # Dependencies
 
 - **[FieldTrip](https://github.com/fieldtrip/fieldtrip)**     
-data2bids version in [this repository](https://github.com/sjeung/fieldtrip) (branch motion2bids) is required. 
+data2bids version on master branch after 27.05.2022 is required. 
 
 # Overview
 
