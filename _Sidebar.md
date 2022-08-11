@@ -14,6 +14,7 @@
 * [Analytics plots](https://github.com/BeMoBIL/bemobil-pipeline/wiki/A-guide-to-the-analytics-figures)
 * [Repeated IC Clustering](https://github.com/BeMoBIL/bemobil-pipeline/wiki/repeated-clustering)
 * [Miscellaneous functions](https://github.com/BeMoBIL/bemobil-pipeline/wiki/miscellaneous-functions)
+* [Frequent issues](https://github.com/BeMoBIL/bemobil-pipeline/wiki/FEIs-:-Frequenctly-Encountered-Issues)
 
 [home]: https://github.com/BeMoBIL/bemobil-pipeline/wiki/home
 [bidstools]: https://github.com/BeMoBIL/bemobil-pipeline/wiki/BeMoBIL-BIDS-Tools
