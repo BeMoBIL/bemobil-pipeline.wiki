@@ -9,6 +9,10 @@ MATLAB needs to be restarted for this to take effect.
 BeMoBIL pipeline requires the following to be installed to optimally operate. 
 Except for the Matlab version & toolboxes, we provide download links to all of the tools the pipeline depends on. 
 
+To prevent path issues we recommend having no other toolboxes in your MATLAB path than those recommended here, or at least to have those added after all other toolboxes. Otherwise it might be that other toolboxes overwrite scripts or functions from our required toolboxes.
+
+In general, we strongly recommend using the [startup](https://www.mathworks.com/help/matlab/ref/startup.html) file to add toolboxes using [addpath](https://www.mathworks.com/help/matlab/ref/addpath.html) instead of actually manipulating the path in the MATLAB GUI. This way, the path is always clean and can easily be changed with a change of the startup script and a restart of MATLAB.
+
 ## MATLAB 
 The pipeline was created using Matlab R2020b. Required R2020a or above. 
 
