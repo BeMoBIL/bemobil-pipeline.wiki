@@ -32,7 +32,7 @@ See also documentation for [EEGLAB Plugin Manager](https://sccn.ucsd.edu/eeglab/
 - [bva-io](https://github.com/arnodelorme/bva-io) 
 - [Zapline-plus](https://github.com/MariusKlug/zapline-plus) for line noise removal 
 
-## Additional REQUIRED toolboxes
+## Additional required toolboxes
 
 [FieldTrip](https://github.com/sjeung/fieldtrip) - this is our own version soon to be merged officially. You can NOT use Fieldtrip lite and also NOT the official version!
 
