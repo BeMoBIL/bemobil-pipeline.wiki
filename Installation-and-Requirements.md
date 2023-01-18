@@ -1,8 +1,6 @@
 # Download and installation
 
-To install the toolbox, download the [latest release](https://github.com/BeMoBIL/bemobil-pipeline/releases) version of the pipeline and drop it in the plugin folder of your EEGLAB. You can also clone this repository using git if you plan to make changes and contribute them. 
-
-MATLAB needs to be restarted for this to take effect.
+To install the toolbox, you can just download the 'bemobil_pipeline' plugin in the EEGLAB plugin manager. This will not suffice, though, as the pipeline requires some additional toolboxes!
 
 # Requirements
 
