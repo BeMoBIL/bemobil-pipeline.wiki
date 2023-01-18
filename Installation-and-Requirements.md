@@ -4,7 +4,7 @@ To install the toolbox, you can just download the 'bemobil_pipeline' plugin in t
 
 # Requirements
 
-BeMoBIL pipeline requires the following to be installed to optimally operate. 
+The BeMoBIL Pipeline requires the following to be installed to optimally operate. 
 Except for the Matlab version & toolboxes, we provide download links to all of the tools the pipeline depends on. 
 
 To prevent path issues we recommend having no other toolboxes in your MATLAB path than those recommended here, or at least to have those added after all other toolboxes. Otherwise it might be that other toolboxes overwrite scripts or functions from our required toolboxes.
