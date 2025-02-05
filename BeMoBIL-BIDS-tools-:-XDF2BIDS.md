@@ -193,3 +193,5 @@ Finally, you can now call function **bemobil_xdf2bids.m** with all of the struct
 ## For other modalities than EEG and motion 
 
 One can import them as type "generic physiological data (PHYSIO)". This can be used to import any continuous recordings. The metadata is minimal and the channel names will be saved in the resulting **_physio.json** file in field "Columns". Because it can deal with generic data types, it doesn't do any type-specific processing. 
+
+Note that the pipeline does not support importing data sets that only contain non-EEG modalities. 
