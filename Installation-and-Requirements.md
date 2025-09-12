@@ -20,8 +20,7 @@ The pipeline was created using Matlab R2020b. Required R2020a or above.
 - Optimization Toolbox
 
 ## EEGLAB
-The pipeline was created using [EEGLAB](https://github.com/sccn/eeglab) v2020.
-Recommended v2020 or above.
+The pipeline was created using [EEGLAB](https://github.com/sccn/eeglab) v2020. We found a change in newer EEGLAB versions that, while not fully breaking the pipeline, will limit the bad channel detection implemented in the pipeline, so we recommend using exactly EEGLAB v2020. You can download older versions on the EEGLAB download website. 
  
 ### Required EEGLAB Plug-ins
 See also documentation for [EEGLAB Plugin Manager](https://sccn.ucsd.edu/eeglab/plugin_uploader/plugin_list_all.php)   
