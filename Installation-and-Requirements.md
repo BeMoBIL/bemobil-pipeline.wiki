@@ -20,7 +20,7 @@ The pipeline was created using Matlab R2020b. Required R2020a or above.
 - Optimization Toolbox
 
 ## EEGLAB
-The pipeline was created using [EEGLAB](https://github.com/sccn/eeglab) v2020. We found a change in newer EEGLAB versions that, while not fully breaking the pipeline, will limit the bad channel detection implemented in the pipeline, so we recommend using exactly EEGLAB v2020. You can download older versions on the EEGLAB download website. 
+The pipeline was created using [EEGLAB](https://github.com/sccn/eeglab) v2020. We found a change in newer EEGLAB versions that, while not fully breaking the pipeline, will limit the bad channel detection implemented in the pipeline, so we recommend using exactly EEGLAB v2020. You can download older versions on the EEGLAB [download website](https://sccn.ucsd.edu/eeglab/download/daily/). NOTE: Using EEGLAB v2020 breaks the plugin downloader, so you need to download the plugin code from the respective git repositories and move the files into the `eeglab2020_0\plugins\` folder. The repositories are linked below. Use the latest release tag unless otherwise specified. Last updated on 2025-09-15.
  
 ### Required EEGLAB Plug-ins
 See also documentation for [EEGLAB Plugin Manager](https://sccn.ucsd.edu/eeglab/plugin_uploader/plugin_list_all.php)   
@@ -30,12 +30,9 @@ See also documentation for [EEGLAB Plugin Manager](https://sccn.ucsd.edu/eeglab/
   [dipfit](https://github.com/sccn/dipfit)  
   [firfilt](https://github.com/widmann/firfilt)  
 - AMICA, see the website of [Jason Palmer](https://sccn.ucsd.edu/~jason/amica_web.html) for setup. The MPICH installation file comes with the plugin when downloading AMICA via the EEGLAB plugin manager. 
-- [bva-io](https://github.com/arnodelorme/bva-io) newer than v1.7
-- [Zapline-plus](https://github.com/MariusKlug/zapline-plus) for line noise removal 
-
-## Additional required toolboxes
-
-[FieldTrip](https://github.com/sjeung/fieldtrip) - this is our own version soon to be merged officially. You can NOT use Fieldtrip lite and also NOT the official version!
+- [bva-io](https://github.com/arnodelorme/bva-io) newer than v1.7. NOTE: The release tags in the repository are not up to date, you need to download the main branch directly.
+- [Zapline-plus](https://github.com/MariusKlug/zapline-plus) for line noise removal. 
+- [Fieldtrip](https://github.com/fieldtrip/fieldtrip) for BIDS compatibility and much more.
 
 ## Noteworthy additions for follow-up processing 
 
