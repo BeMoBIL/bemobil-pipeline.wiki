@@ -29,8 +29,9 @@ See also documentation for [EEGLAB Plugin Manager](https://sccn.ucsd.edu/eeglab/
   [Clean_rawdata](https://github.com/sccn/clean_rawdata)  
   [dipfit](https://github.com/sccn/dipfit)  
   [firfilt](https://github.com/widmann/firfilt)  
-- AMICA, see the website of [Jason Palmer](https://sccn.ucsd.edu/~jason/amica_web.html) for setup. The MPICH installation file comes with the plugin when downloading AMICA via the EEGLAB plugin manager. 
-- [bva-io](https://github.com/arnodelorme/bva-io) newer than v1.7. NOTE: The release tags in the repository are not up to date, you need to download the main branch directly.
+- the [BeMoBIL Pipeline](https://github.com/BeMoBIL/bemobil-pipeline/releases) :)
+- [AMICA](https://github.com/sccn/amica) download the main branch on git as zip. 
+- [bva-io](https://github.com/arnodelorme/bva-io) newer than v1.7. NOTE: The release tags in the repository are not up to date, you need to download the main branch as zip directly.
 - [Zapline-plus](https://github.com/MariusKlug/zapline-plus) for line noise removal. 
 - [Fieldtrip](https://github.com/fieldtrip/fieldtrip) for BIDS compatibility and much more.
 
