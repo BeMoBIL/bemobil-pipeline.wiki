@@ -38,7 +38,7 @@ All plugins can be downloaded using the [EEGLAB Plugin Manager](https://sccn.ucs
 - Standard plugins: These are provided if using an EEGLAB version from the SCCN download. Otherwise, clone recursively (git clone -recursive) or install via the EEGLAB plugin manager: IClabel, clean_rawdata, dipfit, firfilt
 - the BeMoBIL Pipeline :)
 - AMICA 
-- viewprop 
+- [viewprops](https://github.com/sccn/viewprops) 
 - bva-io
 - Zapline-plus 
 - Fieldtrip-lite
